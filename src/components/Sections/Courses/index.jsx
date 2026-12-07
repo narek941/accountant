@@ -9,6 +9,8 @@ import CoursesForm from './CoursesForm';
 import CourseContent from './CourseContent';
 
 import Button from '../../Button';
+import RevealText from '../../RevealText';
+import SectionLabel from '../../SectionLabel';
 import { coursesNavigationList } from '../../../utils/index';
 import {
   GroupIcon,
@@ -34,12 +36,16 @@ const CoursesSection = () => {
     setIsGroup(!isGroup);
   };
   return (
-    <div className={`container ${styles.wrapper}`} ref={ref}>
+    <div className={styles.section} ref={ref}>
+    <div className={`container ${styles.wrapper}`}>
       {isOpen ? (
         <CoursesForm handleBack={handleBack} />
       ) : (
         <>
-          <h2 className={styles.wrapper__title}>{t('courses')}</h2>
+          <div className={styles.head}>
+            <SectionLabel>ACC Accountant</SectionLabel>
+            <RevealText className={styles.wrapper__title} text={t('courses')} />
+          </div>
           <div className={styles.course}>
             <div className={styles.course__types}>
               {coursesNavigationList.map((type, index) => (
@@ -119,6 +125,7 @@ const CoursesSection = () => {
           </div>
         </>
       )}
+    </div>
     </div>
   );
 };

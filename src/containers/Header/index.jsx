@@ -1,38 +1,87 @@
-import React, { useContext } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
+import classNames from 'classnames';
 
-import { LanguageDrop, ScrollView } from 'components/index';
+import { LanguageDrop, ScrollView, RollText } from 'components/index';
 import { I18nContext } from 'context/index';
+import { ABOUT_US_SECTION_ID } from 'constants/index';
 import { navigationList, languageList, sectionsList } from 'utils/index';
 
 import styles from './Header.scss';
 
 import { i18n } from '../../../i18n';
-import { LogoIcon, BurgerIcon } from '../../icons';
+import { LogoIcon } from '../../icons';
 
 const HeaderContainer = () => {
   const t = useContext(I18nContext);
   const top = sectionsList[0].id;
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = isMenuOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isMenuOpen]);
+
+  const closeMenu = () => setIsMenuOpen(false);
+
   const handleFlags = (code) => {
     i18n.changeLanguage(code);
   };
+
   const renderNavigationLinks = navigationList.map(({ id, name, link }) => (
-    <ScrollView key={id} link={link} className={styles.nav__item}>
-      {t(name)}
-    </ScrollView>
+    <div key={id} role="presentation" onClick={closeMenu}>
+      <ScrollView link={link} className={styles.nav__item}>
+        {t(name)}
+      </ScrollView>
+    </div>
   ));
 
   return (
-    <header className={styles.container}>
+    <header
+      className={classNames(styles.container, {
+        [styles.container_scrolled]: isScrolled || isMenuOpen,
+      })}
+    >
       <div className={`container ${styles.wrapper}`}>
         <ScrollView link={top} className={styles.logo_link}>
-          <LogoIcon />
+          <LogoIcon className={styles.logo} />
         </ScrollView>
 
-        <nav className={styles.nav}>
+        <nav
+          className={classNames(styles.nav, {
+            [styles.nav_open]: isMenuOpen,
+          })}
+        >
           {renderNavigationLinks}
-          <BurgerIcon className={styles.burger} />
-          <LanguageDrop data={languageList} handleFlags={handleFlags} />
         </nav>
+
+        <div className={styles.actions}>
+          <LanguageDrop data={languageList} handleFlags={handleFlags} />
+          <ScrollView link={ABOUT_US_SECTION_ID} className={styles.cta}>
+            <RollText>{t('contact_us')}</RollText>
+          </ScrollView>
+          <button
+            type="button"
+            aria-label={t('menu')}
+            aria-expanded={isMenuOpen}
+            className={classNames(styles.burger, {
+              [styles.burger_open]: isMenuOpen,
+            })}
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+          >
+            <span />
+            <span />
+          </button>
+        </div>
       </div>
     </header>
   );

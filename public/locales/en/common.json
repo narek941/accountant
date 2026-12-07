@@ -209,5 +209,23 @@
 
   "vacancies_accounting_trainer_step_one": "Teaching experience",
   "vacancies_accounting_trainer_step_two": "Excellent knowledge of tax and labor codes",
-  "vacancies_accounting_trainer_step_three": "Excellent knowledge of AS Accountant trading program"
+  "vacancies_accounting_trainer_step_three": "Excellent knowledge of AS Accountant trading program",
+
+  "hero_badge": "Your reliable partner in tax matters",
+  "hero_title": "Your trusted partner",
+  "hero_title_accent": "in tax and business",
+  "why_us": "Why us",
+  "why_1_title": "Full accounting support",
+  "why_1_text": "You save time",
+  "why_2_title": "Optimal pricing system",
+  "why_2_text": "You save money",
+  "why_3_title": "Qualified specialists",
+  "why_3_text": "You save your nerves",
+  "service_label": "Service",
+  "what_we_do": "What we do",
+  "back_to_top": "Back to top",
+  "menu": "Menu",
+  "footer_navigation": "Navigation",
+  "social_media": "Social media",
+  "contact_text": "Have questions? Write or call us and we will get back to you as soon as possible."
 }

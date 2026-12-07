@@ -1,78 +1,122 @@
-.wrapper {
-  display: flex;
-  justify-content: center;
-  flex-direction: column;
-}
-.title {
-  color: $blue-100;
-  margin: 0 auto 56px;
-  text-align: center;
-  @extend %semiBold-32;
+.section {
+  background: $ink;
+  @extend %section;
+  padding-bottom: 160px;
 
-  @include breakpoint(tablet-m) {
-    margin: 0 auto 16px;
-    font-size: 24px;
-    font-weight: 600;
-    line-height: 32px;
+  @include breakpoint(tablet) {
+    padding-bottom: 130px;
   }
 }
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.head {
+  @extend %section-head;
+}
+
+.title {
+  color: $white;
+  @extend %display-2;
+}
+
 .slider {
+  position: relative;
+
   &__inner {
     display: flex;
-    margin: 0 8px;
+    height: 100%;
   }
 
   &__item {
-    max-width: 660px;
     width: 100%;
-    border-radius: 8px;
-    min-height: 455px;
-    height: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
     padding: 32px;
-    @extend %blur;
-    @include breakpoint(tablet) {
-      max-height: 100%;
-      padding: 16px;
+    border-radius: 16px;
+    background: $white;
+
+    @include breakpoint(tablet-l) {
+      grid-template-columns: 1fr;
+      padding: 20px;
+      gap: 24px;
     }
 
     &_wrapper {
-      display: block !important;
+      display: flex !important;
+      flex-direction: column;
+      gap: 20px;
+      padding: 16px 8px;
+      min-width: 0;
+    }
 
-      @include breakpoint(tablet-m) {
-        flex-direction: column;
-        max-width: 288px;
-        gap: 17px;
-        margin: 0 auto;
+    &_title {
+      @extend %display-3;
+      color: $ink;
+    }
+
+    &_text {
+      display: flex !important;
+      flex-direction: column;
+      gap: 14px;
+      color: $text;
+      @extend %body-s;
+      font-size: 15px;
+
+      > span > p:first-child {
+        color: $ink;
+        font-weight: 500;
+        margin-bottom: 6px;
       }
     }
+
+    &_point {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 4px;
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.6em;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: $brand;
+      }
+    }
+
+    &_media {
+      display: flex;
+      align-items: center;
+      min-height: 320px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: $surface;
+
+      @include breakpoint(tablet-l) {
+        order: -1;
+        min-height: 220px;
+      }
+    }
+
     &_img {
-      max-height: 212px;
-      max-width: 50%;
+      display: block;
       width: 100%;
       height: 100%;
-      float: left;
-      padding: 0 16px 8px 0;
-      box-sizing: content-box;
+      object-fit: contain;
+    }
 
-      @include breakpoint(tablet-m) {
-        max-width: 100%;
-      }
-    }
-    &_title {
-      color: $blue-100;
-      @extend %semiBold-20;
-    }
-    &_text {
-      display: block !important;
-      @extend %regular-14;
-      margin-top: 17px;
-    }
     &_showBtn {
       display: none;
-      color: $blue-100;
+      align-self: flex-start;
       padding: 0;
-      margin-top: 10px;
-      background-color: unset;
+      color: $brand;
+      background: none;
 
       @include breakpoint(tablet-m) {
         display: block;
@@ -80,29 +124,35 @@
     }
   }
 }
+
 .arrow {
-  left: calc(50% - 58px);
-  width: 48px;
-  height: 48px;
-  bottom: -100px;
-  cursor: pointer;
-  z-index: 2;
   position: absolute;
-  transform: rotate(-90deg);
+  bottom: -84px;
+  left: calc(50% - 60px);
+  z-index: 2;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
-  @extend %shadow;
-  @extend %blur;
+  cursor: pointer;
+  transform: rotate(-90deg);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
   @extend %flex-center;
 
-  @include breakpoint(tablet-l) {
-    bottom: -80px;
+  &:hover {
+    background: $accent;
+    border-color: $accent;
+    svg path {
+      fill: $accent-ink;
+    }
   }
+
   &__next {
-    left: unset;
-    right: calc(50% - 56px);
+    left: calc(50% + 8px);
     transform: rotate(90deg);
   }
+
   svg path {
-    fill: $blue-100;
+    fill: $white;
   }
 }

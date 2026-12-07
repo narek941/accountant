@@ -25,7 +25,7 @@ const MyApp = ({ Component, pageProps, t }) => {
     <I18nContext.Provider value={t}>
       <NextNprogress
         height={3}
-        color="#BF9425"
+        color="#d1ff68"
         options={{ showSpinner: false }}
       />
       <Component {...pageProps} />

@@ -4,7 +4,7 @@ import Document, { Head, Html, Main, NextScript } from 'next/document';
 export default class extends Document {
   render() {
     return (
-      <Html>
+      <Html lang="hy">
         <Head>
           <link rel="manifest" href="/manifest.json" />
           <meta
@@ -13,6 +13,16 @@ export default class extends Document {
           />
           <meta name="format-detection" content="telephone=no" />
           <link rel="shortcut icon" href="favicon.ico" />
+          <link rel="preconnect" href="https://fonts.googleapis.com" />
+          <link
+            rel="preconnect"
+            href="https://fonts.gstatic.com"
+            crossOrigin="anonymous"
+          />
+          <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Manrope:wght@300;400;500;600&family=Noto+Sans+Armenian:wght@300;400;500;600&family=Noto+Serif+Armenian:wght@400&family=Playfair+Display:ital,wght@1,400;1,500&display=swap"
+          />
           <link
             rel="stylesheet"
             type="text/css"

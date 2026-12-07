@@ -10,6 +10,9 @@ import styles from './News.scss';
 import NextArrow from './NextArrow';
 import PrevArrow from './PrevArrow';
 
+import RevealText from '../../RevealText';
+import SectionLabel from '../../SectionLabel';
+
 const NewsSection = () => {
   const t = useContext(I18nContext);
   const ref = useRef();
@@ -22,17 +25,9 @@ const NewsSection = () => {
     className: styles.slider,
     nextArrow: <NextArrow />,
     prevArrow: <PrevArrow />,
-    slidesToShow: 2,
+    slidesToShow: 1,
     slidesToScroll: 1,
-    responsive: [
-      {
-        breakpoint: 1150,
-        settings: {
-          slidesToShow: 1,
-          slidesToScroll: 1,
-        },
-      },
-    ],
+    adaptiveHeight: true,
   };
 
   const renderNewsList = newsList.map(({ id, img, title, text }) => (
@@ -40,9 +35,14 @@ const NewsSection = () => {
   ));
 
   return (
-    <div className={`container ${styles.wrapper}`} ref={ref}>
-      <h2 className={styles.title}>{t('news')}</h2>
-      <Slider {...settings}>{renderNewsList}</Slider>
+    <div className={styles.section} ref={ref}>
+      <div className={`container ${styles.wrapper}`}>
+        <div className={styles.head}>
+          <SectionLabel dark>ACC Accountant</SectionLabel>
+          <RevealText className={styles.title} text={t('news')} />
+        </div>
+        <Slider {...settings}>{renderNewsList}</Slider>
+      </div>
     </div>
   );
 };

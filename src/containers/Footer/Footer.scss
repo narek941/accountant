@@ -1,123 +1,159 @@
 .container {
-  width: 100%;
-  bottom: 0;
-  z-index: 3;
-  padding: 14px 0;
-  position: fixed;
-  background: $white;
-  box-shadow: 0 -3px 10px rgba(143, 155, 201, 0.4);
+  background: $navy-900;
+  color: $on-dark;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .wrapper {
-  @extend %flex-between;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 48px;
+  padding-top: 72px;
+  padding-bottom: 56px;
 
-  &_reverse {
-    flex-direction: row-reverse;
+  @include breakpoint(tablet-l) {
+    grid-template-columns: 1fr 1fr;
   }
   @include breakpoint(tablet-m) {
-    padding-right: 32px;
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding-top: 56px;
   }
-  &__animation {
-    transform: translateX(0) !important;
-    transition: all 0.3s;
-    @extend %flex-between;
+}
 
-    &_active {
-      transform: translateX(0);
-      margin-right: 22px;
-    }
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  max-width: 380px;
 
-    div {
-      margin: 0 !important;
-    }
+  @include breakpoint(tablet-l) {
+    grid-column: 1 / -1;
   }
 
-  &__switcher {
-    width: 32px;
-    right: 0;
-    height: 32px;
-    cursor: pointer;
-    position: absolute;
-    transform: rotate(-90deg);
-    transition: all 0.3s;
-    background-color: $white;
-    @extend %flex-center;
-    display: none;
+  p {
+    font-size: 18px;
+    line-height: 1.4;
+    color: $white;
+  }
+}
 
-    @include breakpoint(tablet-m) {
-      display: flex;
-    }
-    &_active {
-      transform: rotate(90deg);
-    }
+.logo {
+  cursor: pointer;
 
+  svg {
+    width: 92px;
+    height: 56px;
     path {
-      fill: $blue-100;
+      fill: $white;
     }
   }
 }
 
-.routes {
-  @extend %flex-align;
-  gap: 16px;
-  &:nth-last-child(3),
-  &:nth-last-child(2) {
-    @include breakpoint(tablet-m) {
-      transform: translateX(576px);
-      justify-content: space-between;
-    }
-  }
+.socials {
+  display: flex;
+  gap: 10px;
 
-  &__rotate {
-    transform: rotate(180deg);
-  }
   &__item {
-    width: 32px;
-    height: 32px;
-    cursor: pointer;
-    background: $blue-100;
-    border-radius: 8px;
-    @extend %flex-center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    transition: background-color 0.3s ease;
 
-    .scrollButton,
-    a {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    svg {
+      width: 18px;
+      height: 18px;
     }
-    &_disable {
-      background-color: $white !important;
-      border: 1px solid $blue-100;
-      cursor: default;
 
+    &:hover {
+      background: $brand;
+    }
+  }
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+
+  &__title {
+    color: $white;
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+
+  &__link {
+    color: $on-dark;
+    font-size: 15px;
+    cursor: pointer;
+    transition: color 0.25s ease;
+
+    &:hover {
+      color: $accent;
+    }
+  }
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 24px;
+  padding-bottom: 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 13px;
+
+  @include breakpoint(tablet-m) {
+    flex-direction: column;
+  }
+
+  a {
+    color: $white;
+    text-decoration: underline !important;
+  }
+}
+
+.toTop {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 40;
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+
+  &_visible {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  &__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    cursor: pointer;
+    background: $accent;
+    box-shadow: 0 10px 30px rgba(10, 18, 51, 0.3);
+
+    span {
+      display: flex;
+    }
+
+    svg {
       path {
-        fill: $blue-100 !important;
+        fill: $accent-ink;
       }
     }
-    span {
-      align-items: center;
-      font-weight: 700;
-      font-size: 16px;
-      line-height: 33px;
-      color: $white;
-      user-select: none;
-    }
-    &_link {
-      background: transparent;
-    }
-
-    &:first-child {
-      margin-left: 0;
-    }
   }
-}
-.arrow_rotate {
-  svg {
-    transform: rotate(180deg);
-  }
-}
-.click_disable {
-  pointer-events: none;
 }

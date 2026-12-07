@@ -5,6 +5,7 @@ export const MAP_KEY = 'AIzaSyCr_etG2_MVpj9Nr_ZPusCj0bCEIduA9sQ';
 
 // sections
 export const MAIN_SECTION_ID = 'section_main';
+export const INTRO_SECTION_ID = 'section_intro';
 export const NEWS_SECTION_ID = 'section_news';
 export const COURSES_SECTION_ID = 'section_courses';
 export const ABOUT_US_SECTION_ID = 'section_aboutUs';

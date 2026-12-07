@@ -2,11 +2,7 @@ import React from 'react';
 import Head from 'next/head';
 import PropTypes from 'prop-types';
 
-import {
-  HeaderContainer,
-  FooterContainer,
-  CanvasContainer,
-} from 'containers/index';
+import { HeaderContainer, FooterContainer } from 'containers/index';
 
 const HelmetLayout = ({
   children,
@@ -24,7 +20,6 @@ const HelmetLayout = ({
     {isErorPage || <HeaderContainer />}
     {children}
     {isErorPage || <FooterContainer />}
-    <CanvasContainer />
   </>
 );
 

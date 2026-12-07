@@ -11,7 +11,9 @@ import PrevArrow from './PrevArrow';
 import NextArrow from './NextArrow';
 import VacanciesForm from './VacanciesForm';
 
-import Button from '../../Button';
+import RevealText from '../../RevealText';
+import RollText from '../../RollText';
+import SectionLabel from '../../SectionLabel';
 
 const VacanciesSection = () => {
   const t = useContext(I18nContext);
@@ -29,17 +31,10 @@ const VacanciesSection = () => {
     className: styles.slider,
     nextArrow: <NextArrow />,
     prevArrow: <PrevArrow />,
-    slidesToShow: 4,
+    slidesToShow: 3,
     slidesToScroll: 1,
 
     responsive: [
-      {
-        breakpoint: 1200,
-        settings: {
-          slidesToShow: 3,
-          slidesToScroll: 1,
-        },
-      },
       {
         breakpoint: 992,
         settings: {
@@ -65,18 +60,33 @@ const VacanciesSection = () => {
   );
 
   return (
-    <div className={`container  ${styles.wrapper}`} ref={ref}>
-      <h2 className={styles.title}>{headerText}</h2>
-      {!isOpen ? (
-        <>
+    <div className={styles.section} ref={ref}>
+      <div className={`container ${styles.wrapper}`}>
+        <div className={styles.head}>
+          <div className={styles.head__text}>
+            <SectionLabel>ACC Accountant</SectionLabel>
+            <RevealText
+              key={headerText}
+              className={styles.title}
+              text={headerText}
+            />
+          </div>
+          {!isOpen && (
+            <button
+              type="button"
+              onClick={() => setIsOpen(true)}
+              className={styles.button}
+            >
+              <RollText>{t('apply')}</RollText>
+            </button>
+          )}
+        </div>
+        {!isOpen ? (
           <Slider {...settings}>{renderVacanciesList}</Slider>
-          <Button onClick={() => setIsOpen(true)} className={styles.button}>
-            {t('apply')}
-          </Button>
-        </>
-      ) : (
-        <VacanciesForm handleBack={handleBack} isOpen={isOpen} />
-      )}
+        ) : (
+          <VacanciesForm handleBack={handleBack} isOpen={isOpen} />
+        )}
+      </div>
     </div>
   );
 };

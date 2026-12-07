@@ -1,47 +1,43 @@
 import React, { useContext, useRef } from 'react';
-import Slider from 'react-slick';
 
 import { useOnScreen } from 'hooks/index';
 import { partnersList } from 'utils/index';
 import { I18nContext } from 'context/index';
 
 import styles from './Partners.scss';
-import NextArrow from './NextArrow';
-import PrevArrow from './PrevArrow';
+
+import Marquee from '../../Marquee';
+import RevealText from '../../RevealText';
+import SectionLabel from '../../SectionLabel';
 
 const PartnersSection = () => {
   const t = useContext(I18nContext);
   const ref = useRef();
   useOnScreen(ref);
 
-  const settings = {
-    dots: false,
-    speed: 500,
-    infinite: true,
-    className: `partners_slider ${styles.slider}`,
-    nextArrow: <NextArrow />,
-    prevArrow: <PrevArrow />,
-    slidesToShow: 4,
-    slidesToScroll: 2,
-    responsive: [
-      {
-        breakpoint: 768,
-        settings: {
-          slidesToShow: 2,
-          slidesToScroll: 1,
-        },
-      },
-    ],
-  };
-
-  const renderPartnersList = partnersList.map(({ id, img }) => (
-    <img className={styles.slider__item} key={id} src={img} alt="img" />
-  ));
+  const half = Math.ceil(partnersList.length / 2);
+  const rows = [partnersList.slice(0, half), partnersList.slice(half)];
 
   return (
-    <div className={`${styles.wrapper} container `} ref={ref}>
-      <h2 className={styles.title}>{t('partners')}</h2>
-      <Slider {...settings}>{renderPartnersList}</Slider>
+    <div className={styles.wrapper} ref={ref}>
+      <div className="container">
+        <div className={styles.head}>
+          <SectionLabel>{t('partners')}</SectionLabel>
+          <RevealText className={styles.title} text={t('hero_badge')} />
+        </div>
+      </div>
+      <div className={styles.rows}>
+        {rows.map((row, rowIndex) => (
+          // eslint-disable-next-line react/no-array-index-key
+          <Marquee key={rowIndex} reverse={rowIndex === 1} speed={45}>
+            {row.map(({ id, img }) => (
+              <div key={id} className={styles.logo}>
+                <img src={`/${img}`} alt="" loading="lazy" />
+              </div>
+            ))}
+          </Marquee>
+        ))}
+      </div>
     </div>
   );
 };

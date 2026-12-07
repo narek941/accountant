@@ -1,132 +1,171 @@
+.section {
+  background: $white;
+  @extend %section;
+}
+
 .wrapper {
   display: flex;
-  justify-content: center;
   flex-direction: column;
 }
-.title {
-  color: $blue-100;
-  margin: 0 auto 56px;
-  text-align: center;
-  @extend %semiBold-32;
 
-  @include breakpoint(tablet-l) {
-    margin: 0 auto 24px;
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 48px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid $line;
+
+  @include breakpoint(tablet) {
+    flex-direction: column;
+    align-items: flex-start;
   }
-  @include breakpoint(tablet-m) {
-    margin: 0 auto 16px;
-    font-size: 24px;
-    font-weight: 600;
-    line-height: 32px;
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
   }
 }
+
+.title {
+  @extend %display-2;
+}
+
+.button {
+  @extend %btn-dark;
+  min-width: 200px;
+}
+
 .slider {
   position: relative;
-  &__item {
-    margin: 10px;
-    padding: 32px 16px 16px;
-    overflow: hidden;
-    border-radius: 8px;
-    min-height: 384px;
-    max-width: 320px;
-    flex-direction: column;
-    @extend %shadow;
-    @extend %blur;
-    @extend %flex-align;
+  margin: 0 -10px;
 
-    @include breakpoint(tablet-l) {
-      margin: 10px auto;
+  &__item {
+    height: 100%;
+    margin: 0 10px;
+    padding: 32px 28px;
+    border-radius: 16px;
+    background: $surface;
+    display: flex !important;
+    flex-direction: column;
+    gap: 18px;
+    transition: background-color 0.4s ease, color 0.4s ease;
+
+    &:hover {
+      background: $navy-900;
+      .slider__item_title {
+        color: $white;
+      }
+      .slider__item_text {
+        color: $on-dark;
+      }
+      .slider__item_icon {
+        background: $accent;
+      }
+    }
+
+    &_icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: $white;
+      transition: background-color 0.4s ease;
+
+      svg {
+        width: 34px;
+        height: 34px;
+      }
     }
 
     &_title {
-      text-align: center;
-      margin-top: 8px;
-      color: $blue-100;
-      @extend %semiBold-20;
+      @extend %display-3;
+      font-size: 24px;
+      transition: color 0.4s ease;
     }
 
     &_wrapper {
-      margin-top: 36px;
-      display: block !important;
+      display: flex !important;
+      flex-direction: column;
+      gap: 10px;
     }
 
     &_text {
       display: flex;
-      @extend %regular-14;
+      gap: 8px;
+      color: $text;
+      @extend %body-s;
+      transition: color 0.4s ease;
 
       &_order {
-        padding-right: 5px;
+        font-family: $font-serif;
+        font-style: italic;
+        color: $brand;
       }
     }
   }
 }
 
 .arrow {
-  width: 48px;
-  height: 48px;
-  top: calc(50% - 24px);
-  cursor: pointer;
-  z-index: 2;
   position: absolute;
-  transform: rotate(-90deg);
+  top: calc(50% - 26px);
+  left: -16px;
+  z-index: 2;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
-  left: -42px;
-  right: unset;
-  @extend %shadow;
-  @extend %blur;
+  cursor: pointer;
+  transform: rotate(-90deg);
+  background: $navy-900;
+  transition: background-color 0.3s ease;
   @extend %flex-center;
-  @include breakpoint(tablet) {
-    top: calc(50% - 16px);
-    left: -16px;
-    width: 32px;
-    height: 32px;
+
+  &:hover {
+    background: $brand;
   }
+
+  @include breakpoint(tablet) {
+    width: 40px;
+    height: 40px;
+    top: calc(50% - 20px);
+    left: -4px;
+  }
+
   &__next {
     left: unset;
-    right: -42px;
+    right: -16px;
     transform: rotate(90deg);
+
     @include breakpoint(tablet) {
-      right: -16px;
+      right: -4px;
     }
   }
+
   svg path {
-    fill: $blue-100;
+    fill: $white;
   }
 }
-.button {
-  width: 100%;
-  max-width: 288px;
-  color: $white;
-  margin: 56px auto 0;
-  display: block;
-  padding: 14px 24px 13px;
-  background: $blue-100;
-  border-radius: 8px;
-  font-size: 16px;
-  line-height: 21px;
-  @include breakpoint(tablet) {
-    margin: 24px auto 0;
-  }
-}
+
 .form {
-  max-width: 574px;
-  margin: 0 auto;
   width: 100%;
-  @extend %form;
-  @extend %blur;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 40px;
+  border-radius: 16px;
+  background: $surface;
+
+  @include breakpoint(tablet-m) {
+    padding: 24px;
+  }
 
   &_submit {
+    @extend %btn-dark;
     width: 100%;
-    color: $white;
-    padding: 13.5px 0;
-    border-radius: 8px;
-    transition: background-color 0.3s ease-in, color 0.3s ease-in-out;
-    background-color: $blue-100;
-    @extend %regular-16;
-
-    &:disabled {
-      color: $grey-200;
-      @extend %shadow;
-      @extend %blur;
-    }
+    margin-top: 8px;
   }
 }

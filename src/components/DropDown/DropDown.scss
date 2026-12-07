@@ -5,26 +5,26 @@
 
 .header {
   width: 100%;
-  color: $blue-100;
+  color: $ink;
   cursor: pointer;
-  padding: 14px 24px 13px;
+  padding: 14px 18px;
   transition: background-color 0.2s ease-in;
   user-select: none;
   border-radius: 8px;
-  border: 1px solid rgba(143, 155, 201, 0.4);
-  @extend %blur;
+  border: 1px solid $line;
+  background: $white;
   @extend %flex-between;
 
   &__open {
-    background-color: $grey-100;
-    border-radius: 8px 8px 0px 0px;
+    border-color: $brand;
+    border-radius: 8px 8px 0 0;
   }
 
   &__icon {
     cursor: pointer;
     transition: 0.3s ease-in;
     path {
-      fill: $blue-100;
+      fill: $ink;
     }
   }
 }
@@ -35,10 +35,12 @@
   position: absolute;
   overflow-y: auto;
   max-height: 192px;
-  background: $grey-100;
+  background: $white;
   transition: font-weight 0.3s ease-in;
-  border-radius: 0px 0px 8px 8px;
-  border: 1px solid rgba(143, 155, 201, 0.4);
+  border-radius: 0 0 8px 8px;
+  border: 1px solid $brand;
+  border-top: 0;
+  box-shadow: 0 16px 30px rgba(10, 18, 51, 0.12);
 
   &::-webkit-scrollbar {
     width: 6px;
@@ -50,13 +52,13 @@
   }
 
   &__item {
-    color: $blue-100;
+    color: $ink;
     cursor: pointer;
-    padding: 14px 24px 13px;
-    @extend %regular-16;
+    padding: 12px 18px;
+    font-size: 15px;
 
     &:hover {
-      font-weight: 600;
+      background: $surface;
     }
 
     &_active {

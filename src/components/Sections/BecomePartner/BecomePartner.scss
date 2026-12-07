@@ -1,74 +1,122 @@
 .wrapper {
+  background: $white;
+  @extend %section;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 64px;
+  align-items: start;
+
+  @include breakpoint(tablet-l) {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+.aside {
+  position: sticky;
+  top: 120px;
   display: flex;
-  justify-content: center;
-  align-items: center;
   flex-direction: column;
-  &__container {
-    border-radius: 8px;
-    padding: 24px 30px;
-    @extend %shadow;
-    @extend %blur;
-    @extend %flex-center-row;
-    @include breakpoint(tablet-m) {
-      padding: 8px;
+  align-items: flex-start;
+  gap: 24px;
+
+  @include breakpoint(tablet-l) {
+    position: static;
+  }
+}
+
+.title {
+  @extend %display-2;
+}
+
+.lead {
+  @extend %body;
+  font-size: 18px;
+  color: $text;
+  max-width: 420px;
+
+  em {
+    color: $ink;
+  }
+}
+
+.login {
+  @extend %btn-dark;
+  min-width: 220px;
+}
+
+.panel {
+  background: $surface;
+  border-radius: 16px;
+  padding: 48px;
+
+  @include breakpoint(tablet-m) {
+    padding: 24px;
+  }
+
+  // The form renders its own heading; the section heading already says it.
+  > h2 {
+    display: none;
+  }
+}
+
+.subtitle {
+  display: flex;
+  flex-direction: column;
+  color: $ink;
+  @extend %body;
+  font-size: 16px;
+
+  &__line {
+    margin: 18px 0 8px;
+    font-weight: 500;
+
+    &:first-child {
+      margin-top: 0;
+      font-size: 20px;
+      font-weight: 400;
+    }
+    &:last-child {
+      margin-bottom: 0;
+      font-family: $font-serif;
+      font-style: italic;
+      font-size: 20px;
+      font-weight: 400;
+    }
+  }
+
+  &__point {
+    position: relative;
+    padding: 12px 0 12px 28px;
+    border-top: 1px solid $line;
+    color: $text;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 4px;
+      top: 21px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: $brand;
     }
   }
 }
-.title {
-  color: $blue-100;
-  margin: 16px 0 26px;
-  @extend %semiBold-32;
-  @include breakpoint(tablet-m) {
-    margin: 56px 0 16px;
-    font-size: 24px;
-    font-weight: 600;
-    line-height: 32px;
-  }
-}
-.subtitle {
-  color: $black;
-  margin-bottom: 40px;
-  max-width: 566px;
-  text-align: left;
-  white-space: pre-line;
 
-  @extend %regular-16;
-  @include breakpoint(tablet-m) {
-    font-size: 14px;
-    font-weight: normal;
-    line-height: 19px;
-    margin-bottom: 16px;
-  }
+.title_form {
+  display: none;
 }
-.login {
-  color: $white;
-  min-width: 288px;
-  padding: 14px 0 13px;
-  background: $blue-100;
-  border-radius: 8px;
-  margin-bottom: 12px;
-  @extend %regular-16;
-}
+
 .form {
   width: 100%;
-  max-width: 574px;
-  @extend %shadow;
-  @extend %form;
-  @extend %blur;
 
   &_submit {
+    @extend %btn-dark;
     width: 100%;
-    color: $white;
-    padding: 13.5px 0;
-    border-radius: 8px;
-    transition: background-color 0.3s ease-in, color 0.3s ease-in-out;
-    background-color: $blue-100;
-    @extend %regular-16;
-
-    &:disabled {
-      color: $grey-200;
-      @extend %shadow;
-      @extend %blur;
-    }
+    margin-top: 8px;
   }
 }

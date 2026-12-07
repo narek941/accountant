@@ -24,7 +24,9 @@ const Slide = ({ id, img, title, text }) => {
       <span key={subId}>
         <p>{t(subTitle)}</p>
         {subText?.map((item) => (
-          <p key={item.id}>🔹️{t(item.text)}</p>
+          <p key={item.id} className={styles.slider__item_point}>
+            {t(item.text)}
+          </p>
         ))}
       </span>
     ));
@@ -33,14 +35,14 @@ const Slide = ({ id, img, title, text }) => {
     <div key={id} className={styles.slider__inner}>
       <div key={id} className={styles.slider__item}>
         <div className={styles.slider__item_wrapper}>
-          <p className={styles.slider__item_title}>
-            <img className={styles.slider__item_img} src={img} alt="img" />
-            {t(title)}
-          </p>
+          <h3 className={styles.slider__item_title}>{t(title)}</h3>
           <div className={styles.slider__item_text}>{render}</div>
           <Button className={styles.slider__item_showBtn} onClick={handleMore}>
             {buttonName}
           </Button>
+        </div>
+        <div className={styles.slider__item_media}>
+          <img className={styles.slider__item_img} src={img} alt="" />
         </div>
       </div>
     </div>
