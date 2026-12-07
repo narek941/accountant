@@ -67,14 +67,6 @@ const NewsSection = () => {
                 />
                 <span>{t('stat_followers')}</span>
               </div>
-              <div className={styles.stat}>
-                <Counter
-                  className={styles.stat__value}
-                  value={100}
-                  suffix="%"
-                />
-                <span>{t('stat_recommend')}</span>
-              </div>
             </Reveal>
           </div>
         </div>

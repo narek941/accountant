@@ -49,15 +49,13 @@ const ServicesSection = () => {
           {servicesList.map(({ id, Icon, text, hoverText }, index) => {
             const points = toPoints(t(hoverText));
             return (
-              <li
-                key={id}
-                className={styles.card}
-                style={{ '--stack': index }}
-              >
+              <li key={id} className={styles.card} style={{ '--stack': index }}>
                 <div className={styles.card__main}>
                   <div className={styles.card__meta}>
                     <SectionLabel dark>{t('service_label')}</SectionLabel>
-                    <span className={styles.card__number}>{pad(index + 1)}</span>
+                    <span className={styles.card__number}>
+                      {pad(index + 1)}
+                    </span>
                   </div>
                   <h3 className={styles.card__title}>{t(text)}</h3>
                   <ScrollView

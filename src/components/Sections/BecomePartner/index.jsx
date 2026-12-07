@@ -25,10 +25,7 @@ const BecomePartnerSection = () => {
       <div className={`container ${styles.grid}`}>
         <div className={styles.aside}>
           <SectionLabel>{t('partners')}</SectionLabel>
-          <RevealText
-            className={styles.title}
-            text={t('becomePartner')}
-          />
+          <RevealText className={styles.title} text={t('becomePartner')} />
           <Reveal as="p" delay={0.2} className={styles.lead}>
             {t('hero_title')} <em>{t('hero_title_accent')}</em>
           </Reveal>

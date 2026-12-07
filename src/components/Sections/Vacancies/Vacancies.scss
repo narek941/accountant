@@ -178,3 +178,13 @@
   color: $text;
   text-align: center;
 }
+
+.empty {
+  padding: 48px 32px;
+  border-radius: 16px;
+  background: $surface;
+  font-size: 20px;
+  line-height: 1.4;
+  text-align: center;
+  color: $ink;
+}

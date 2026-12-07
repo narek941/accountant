@@ -83,7 +83,11 @@ const VacanciesSection = () => {
         </div>
         {!isOpen ? (
           <>
-            <Slider {...settings}>{renderVacanciesList}</Slider>
+            {vacanciesList.length > 0 ? (
+              <Slider {...settings}>{renderVacanciesList}</Slider>
+            ) : (
+              <p className={styles.empty}>{t('vacancies_empty')}</p>
+            )}
             <p className={styles.note}>{t('vacancies_note')}</p>
           </>
         ) : (

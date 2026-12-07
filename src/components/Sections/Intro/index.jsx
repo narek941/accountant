@@ -21,7 +21,6 @@ const reasons = [
 // Figures from the firm's public Facebook page (Dec 2026).
 const stats = [
   { id: 'stat_years', value: 7, suffix: '+' },
-  { id: 'stat_recommend', value: 100, suffix: '%' },
   { id: 'stat_followers', value: 5.5, decimals: 1, suffix: 'K' },
 ];
 
