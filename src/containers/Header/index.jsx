@@ -35,6 +35,12 @@ const HeaderContainer = () => {
 
   const handleFlags = (code) => {
     i18n.changeLanguage(code);
+    // Drop a ?lng= link parameter so a reload keeps the language picked here.
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('lng')) {
+      url.searchParams.delete('lng');
+      window.history.replaceState(window.history.state, '', url.toString());
+    }
   };
 
   const renderNavigationLinks = navigationList.map(({ id, name, link }) => (

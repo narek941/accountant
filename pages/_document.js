@@ -1,10 +1,19 @@
 import React from 'react';
 import Document, { Head, Html, Main, NextScript } from 'next/document';
 
+const HTML_LANG = { am: 'hy', ru: 'ru', en: 'en' };
+
 export default class extends Document {
+  static async getInitialProps(ctx) {
+    const initialProps = await Document.getInitialProps(ctx);
+    const lng = ctx.req && (ctx.req.lng || ctx.req.language);
+    return { ...initialProps, htmlLang: HTML_LANG[lng] || 'hy' };
+  }
+
   render() {
+    const { htmlLang } = this.props;
     return (
-      <Html lang="hy">
+      <Html lang={htmlLang}>
         <Head>
           <link rel="manifest" href="/manifest.json" />
           <meta
@@ -12,7 +21,7 @@ export default class extends Document {
             content="default"
           />
           <meta name="format-detection" content="telephone=no" />
-          <link rel="shortcut icon" href="favicon.ico" />
+          <link rel="shortcut icon" href="/favicon.ico" />
           <link rel="preconnect" href="https://fonts.googleapis.com" />
           <link
             rel="preconnect"
