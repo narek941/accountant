@@ -33,6 +33,7 @@ const MyApp = ({ Component, pageProps, t }) => {
       <Script
         src="https://armenian-rag-chatbot.vercel.app/widget.js"
         strategy="lazyOnload"
+        data-color="#111c4a"
       />
     </I18nContext.Provider>
   );
