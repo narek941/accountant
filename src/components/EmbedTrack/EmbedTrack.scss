@@ -9,10 +9,23 @@
   display: flex;
   justify-content: flex-end;
   gap: 12px;
+  align-items: center;
 
   @include breakpoint(tablet) {
-    display: none;
+    .arrow {
+      display: none;
+    }
   }
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-right: auto;
+  flex: 1;
 }
 
 .arrow {

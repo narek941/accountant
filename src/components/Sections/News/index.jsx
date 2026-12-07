@@ -79,35 +79,6 @@ const NewsSection = () => {
           </div>
         </div>
 
-        <Reveal delay={0.1} className={styles.bar}>
-          <div className={styles.tabs} role="tablist">
-            {Object.entries(channels).map(([key, { name, Icon: TabIcon }]) => (
-              <button
-                key={key}
-                type="button"
-                role="tab"
-                aria-selected={active === key}
-                className={classNames(styles.tab, {
-                  [styles.tab_active]: active === key,
-                })}
-                onClick={() => setActive(key)}
-              >
-                <TabIcon />
-                {name}
-              </button>
-            ))}
-          </div>
-          <a
-            href={channel.link}
-            target="_blank"
-            rel="noreferrer"
-            className={styles.button}
-          >
-            <Icon />
-            <RollText>{t(channel.follow)}</RollText>
-          </a>
-        </Reveal>
-
         <EmbedTrack
           key={active}
           dark
@@ -115,6 +86,38 @@ const NewsSection = () => {
           label={`ACC Accountant — ${channel.name}`}
           fallbackHref={channel.link}
           fallbackText={channel.fallback}
+          toolbar={
+            <>
+              <div className={styles.tabs} role="tablist">
+                {Object.entries(channels).map(
+                  ([key, { name, Icon: TabIcon }]) => (
+                    <button
+                      key={key}
+                      type="button"
+                      role="tab"
+                      aria-selected={active === key}
+                      className={classNames(styles.tab, {
+                        [styles.tab_active]: active === key,
+                      })}
+                      onClick={() => setActive(key)}
+                    >
+                      <TabIcon />
+                      {name}
+                    </button>
+                  ),
+                )}
+              </div>
+              <a
+                href={channel.link}
+                target="_blank"
+                rel="noreferrer"
+                className={styles.button}
+              >
+                <Icon />
+                <RollText>{t(channel.follow)}</RollText>
+              </a>
+            </>
+          }
         />
       </div>
     </div>

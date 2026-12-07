@@ -9,7 +9,14 @@ import { ArrowIcon } from '../../icons';
 
 // A horizontally scrolling row of social media embeds. The iframes load only
 // when the row comes near the screen, so the page itself stays fast.
-const EmbedTrack = ({ items, dark, label, fallbackHref, fallbackText }) => {
+const EmbedTrack = ({
+  items,
+  dark,
+  label,
+  fallbackHref,
+  fallbackText,
+  toolbar,
+}) => {
   const trackRef = useRef(null);
   const show = useInView(trackRef, { threshold: 0, rootMargin: '600px 0px' });
 
@@ -24,6 +31,7 @@ const EmbedTrack = ({ items, dark, label, fallbackHref, fallbackText }) => {
   return (
     <div className={`${styles.wrapper} ${dark ? styles.dark : ''}`}>
       <div className={styles.controls}>
+        {toolbar && <div className={styles.toolbar}>{toolbar}</div>}
         <button
           type="button"
           aria-label="Previous"
@@ -89,6 +97,7 @@ EmbedTrack.propTypes = {
   label: PropTypes.string,
   fallbackHref: PropTypes.string,
   fallbackText: PropTypes.string,
+  toolbar: PropTypes.node,
 };
 
 EmbedTrack.defaultProps = {
@@ -96,6 +105,7 @@ EmbedTrack.defaultProps = {
   label: 'Post',
   fallbackHref: '#',
   fallbackText: '',
+  toolbar: null,
 };
 
 export default EmbedTrack;

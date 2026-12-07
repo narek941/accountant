@@ -97,19 +97,6 @@
   }
 }
 
-.bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-bottom: -28px;
-
-  @include breakpoint(tablet) {
-    margin-bottom: 24px;
-  }
-}
-
 .tabs {
   display: inline-flex;
   gap: 4px;
