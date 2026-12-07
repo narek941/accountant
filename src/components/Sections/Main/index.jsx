@@ -98,6 +98,13 @@ const MainSection = () => {
             playsInline
             preload="metadata"
           />
+        ) : siteMedia.heroImage ? (
+          <img
+            className={styles.visual__video}
+            src={siteMedia.heroImage}
+            alt=""
+            aria-hidden="true"
+          />
         ) : (
           <Canvas className={styles.visual__canvas} />
         )}
