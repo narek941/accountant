@@ -3,17 +3,26 @@ import classNames from 'classnames';
 
 import { I18nContext } from 'context/index';
 import { useOnScreen } from 'hooks/index';
+import { FACEBOOK_LINK } from 'constants/index';
 
 import styles from './Intro.scss';
 
 import Reveal from '../../Reveal';
 import SectionLabel from '../../SectionLabel';
 import ScrollFillText from '../../ScrollFillText';
+import Counter from '../../Counter';
 
 const reasons = [
   { id: 'why_1', number: '01' },
   { id: 'why_2', number: '02' },
   { id: 'why_3', number: '03' },
+];
+
+// Figures from the firm's public Facebook page (Dec 2026).
+const stats = [
+  { id: 'stat_years', value: 7, suffix: '+' },
+  { id: 'stat_recommend', value: 100, suffix: '%' },
+  { id: 'stat_followers', value: 5.5, decimals: 1, suffix: 'K' },
 ];
 
 const IntroSection = () => {
@@ -42,6 +51,31 @@ const IntroSection = () => {
             />
           </svg>
         </div>
+
+        <div className={styles.stats}>
+          {stats.map(({ id, value, suffix, decimals }, index) => (
+            <Reveal
+              key={id}
+              delay={index * 0.12}
+              className={classNames(styles.stat, {
+                [styles.stat_dark]: index === 1,
+              })}
+            >
+              <Counter
+                className={styles.stat__value}
+                value={value}
+                suffix={suffix}
+                decimals={decimals}
+              />
+              <p className={styles.stat__label}>{t(id)}</p>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal className={styles.fbLink}>
+          <a href={FACEBOOK_LINK} target="_blank" rel="noreferrer">
+            facebook.com/accaccountantam ↗
+          </a>
+        </Reveal>
 
         <Reveal className={styles.why}>
           <SectionLabel>{t('why_us')}</SectionLabel>

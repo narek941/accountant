@@ -8,3 +8,4 @@ export { default as VacanciesSection } from './Vacancies';
 export { default as BecomePartnerSection } from './BecomePartner';
 export { default as BecomeAccountantSection } from './BecomeAccountant';
 export { default as IntroSection } from './Intro';
+export { default as FacebookSection } from './Facebook';

@@ -16,3 +16,4 @@ export { default as ScrollFillText } from './ScrollFillText';
 export { default as RollText } from './RollText';
 export { default as SectionLabel } from './SectionLabel';
 export { default as Marquee } from './Marquee';
+export { default as Counter } from './Counter';

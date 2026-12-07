@@ -227,5 +227,11 @@
   "menu": "Menu",
   "footer_navigation": "Navigation",
   "social_media": "Social media",
-  "contact_text": "Have questions? Write or call us and we will get back to you as soon as possible."
+  "contact_text": "Have questions? Write or call us and we will get back to you as soon as possible.",
+  "stat_years": "Years of accounting services",
+  "stat_recommend": "Recommend us (35 Facebook reviews)",
+  "stat_followers": "Facebook followers",
+  "fb_title": "Our news on Facebook",
+  "fb_text": "Follow our page to be the first to hear about courses and news.",
+  "fb_follow": "Follow on Facebook"
 }
