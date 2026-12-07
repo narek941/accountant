@@ -63,6 +63,7 @@
     cursor: pointer;
     padding: 8px 12px;
     font-size: 15px;
+    white-space: nowrap;
     transition: color 0.25s ease;
     position: relative;
 
@@ -87,7 +88,7 @@
     }
   }
 
-  @include breakpoint(tablet-l) {
+  @media (max-width: 1280px) {
     position: fixed;
     inset: 0;
     top: 68px;
@@ -115,7 +116,7 @@
   }
 
   &_open {
-    @include breakpoint(tablet-l) {
+    @media (max-width: 1280px) {
       transform: none;
       opacity: 1;
       pointer-events: auto;
@@ -136,6 +137,7 @@
   color: $navy-900;
   background: $white;
   font-size: 15px;
+  white-space: nowrap;
 
   &:hover {
     background: $accent;
@@ -180,7 +182,7 @@
     }
   }
 
-  @include breakpoint(tablet-l) {
+  @media (max-width: 1280px) {
     display: block;
   }
 }
