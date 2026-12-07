@@ -15,14 +15,15 @@ const LanguageDrop = ({ data, handleFlags }) => {
   const [isLoad, setIsLoad] = useState(false);
 
   const [isOpen, setIsOpen] = useState(false);
-  const [activeIndex, setActiveIndex] = useState(data[0].index);
+  const [activeIndex, setActiveIndex] = useState(0);
   const ActiveIcon = data[activeIndex].IconCircle;
   const ActiveIconMain = data[activeIndex].Icon;
 
   useEffect(() => {
     const cookieLang = getCookie('next-i18next');
     const activeLanguage = data.findIndex((item) => item.code === cookieLang);
-    setActiveIndex(activeLanguage);
+    // No language cookie yet (or cookies blocked): fall back to the default.
+    setActiveIndex(activeLanguage === -1 ? 0 : activeLanguage);
     setIsLoad(true);
   }, [data]);
 
