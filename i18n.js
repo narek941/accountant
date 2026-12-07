@@ -7,7 +7,7 @@ module.exports = new NextI18Next({
   defaultLocale: 'am',
   defaultLanguage: 'am',
   otherLanguages: [
-    // 'en',
+    'en',
     'ru',
     'am',
   ],
