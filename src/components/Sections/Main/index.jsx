@@ -8,7 +8,7 @@ import {
   BECOME_ACCOUNTANT_SECTION_ID,
 } from 'constants/index';
 import { useOnScreen } from 'hooks/index';
-import { servicesList } from 'utils/index';
+import { servicesList, siteMedia } from 'utils/index';
 
 import styles from './Main.scss';
 
@@ -17,6 +17,7 @@ import ScrollView from '../../ScrollView';
 import RevealText from '../../RevealText';
 import Reveal from '../../Reveal';
 import RollText from '../../RollText';
+import Marquee from '../../Marquee';
 
 // Particles touch `window`, so render them on the client only.
 const Canvas = dynamic(() => import('../../../containers/Canvas'), {
@@ -86,7 +87,20 @@ const MainSection = () => {
       </div>
 
       <div className={styles.visual}>
-        <Canvas className={styles.visual__canvas} />
+        {siteMedia.heroVideo ? (
+          <video
+            className={styles.visual__video}
+            src={siteMedia.heroVideo}
+            poster={siteMedia.heroPoster || undefined}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+          />
+        ) : (
+          <Canvas className={styles.visual__canvas} />
+        )}
         <div className={styles.visual__glow} />
         <Reveal delay={0.2} className={styles.visual__card}>
           <LogoIcon className={styles.visual__logo} />
@@ -96,6 +110,20 @@ const MainSection = () => {
           {t('services')} ↓
         </ScrollView>
       </div>
+
+      {siteMedia.gallery.length > 0 && (
+        <Marquee className={styles.gallery} speed={60}>
+          {siteMedia.gallery.map(({ src, alt }) => (
+            <img
+              key={src}
+              src={src}
+              alt={alt}
+              loading="lazy"
+              className={styles.gallery__img}
+            />
+          ))}
+        </Marquee>
+      )}
 
       <div className={styles.strip}>
         {servicesList.slice(3, 6).map(({ id, Icon, text }) => (

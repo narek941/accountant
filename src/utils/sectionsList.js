@@ -1,7 +1,6 @@
 import {
   MainSection,
   IntroSection,
-  InstagramSection,
   NewsSection,
   AboutUsSection,
   CoursesSection,
@@ -14,7 +13,6 @@ import {
 import {
   MAIN_SECTION_ID,
   INTRO_SECTION_ID,
-  INSTAGRAM_SECTION_ID,
   NEWS_SECTION_ID,
   COURSES_SECTION_ID,
   ABOUT_US_SECTION_ID,
@@ -34,7 +32,6 @@ const sectionsList = [
   { id: COURSES_SECTION_ID, Component: CoursesSection },
   { id: BECOME_ACCOUNTANT_SECTION_ID, Component: BecomeAccountantSection },
   { id: NEWS_SECTION_ID, Component: NewsSection },
-  { id: INSTAGRAM_SECTION_ID, Component: InstagramSection },
   { id: VACANCIES_SECTION_ID, Component: VacanciesSection },
   { id: ABOUT_US_SECTION_ID, Component: AboutUsSection },
 ].map((section, index) => ({ ...section, index: index + 1 }));
