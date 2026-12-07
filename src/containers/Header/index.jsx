@@ -1,5 +1,6 @@
 import React, { useContext, useEffect, useState } from 'react';
 import classNames from 'classnames';
+import Router from 'next/router';
 
 import { LanguageDrop, ScrollView, RollText } from 'components/index';
 import { I18nContext } from 'context/index';
@@ -33,14 +34,25 @@ const HeaderContainer = () => {
 
   const closeMenu = () => setIsMenuOpen(false);
 
-  const handleFlags = (code) => {
-    i18n.changeLanguage(code);
-    // Drop a ?lng= link parameter so a reload keeps the language picked here.
-    const url = new URL(window.location.href);
-    if (url.searchParams.has('lng')) {
-      url.searchParams.delete('lng');
-      window.history.replaceState(window.history.state, '', url.toString());
+  const handleFlags = async (code) => {
+    // Drop a ?lng= link parameter first, so a reload keeps the language
+    // picked here (the switch itself reuses the current address).
+    const { pathname, query, asPath } = Router;
+    if (query.lng) {
+      const rest = { ...query };
+      delete rest.lng;
+      const hash = asPath.includes('#')
+        ? asPath.slice(asPath.indexOf('#'))
+        : '';
+      const search = new URLSearchParams(rest).toString();
+      await Router.replace(
+        { pathname, query: rest },
+        `${pathname}${search ? `?${search}` : ''}${hash}`,
+        { shallow: true, scroll: false },
+      );
     }
+    await i18n.changeLanguage(code);
+    document.documentElement.lang = code === 'am' ? 'hy' : code;
   };
 
   const renderNavigationLinks = navigationList.map(({ id, name, link }) => (

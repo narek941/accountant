@@ -13,5 +13,11 @@ module.exports = new NextI18Next({
   detection: {
     order: ['querystring', 'cookie'],
   },
-  localePath: path.resolve('./public/locales'),
+  // The browser loads other languages from /locales (served from public/);
+  // resolving the path there gave /public/locales, which 404'd, so a switch
+  // showed Armenian until the page was reloaded.
+  localePath:
+    typeof window === 'undefined'
+      ? path.resolve('./public/locales')
+      : '/locales',
 });
