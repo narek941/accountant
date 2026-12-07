@@ -23,7 +23,8 @@ import {
 const CoursesSection = () => {
   const [isOpen, setIsOpen] = useToggle(false);
   const [active, setActive] = useState(0);
-  const [isGroup, setIsGroup] = useState(false);
+  // Open on the group course: it is the one the firm advertises now.
+  const [isGroup, setIsGroup] = useState(true);
   const handleBack = () => setIsOpen();
   const t = useContext(I18nContext);
   const ref = useRef();
