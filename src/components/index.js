@@ -17,3 +17,4 @@ export { default as RollText } from './RollText';
 export { default as SectionLabel } from './SectionLabel';
 export { default as Marquee } from './Marquee';
 export { default as Counter } from './Counter';
+export { default as EmbedTrack } from './EmbedTrack';

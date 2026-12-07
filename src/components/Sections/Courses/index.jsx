@@ -37,95 +37,103 @@ const CoursesSection = () => {
   };
   return (
     <div className={styles.section} ref={ref}>
-    <div className={`container ${styles.wrapper}`}>
-      {isOpen ? (
-        <CoursesForm handleBack={handleBack} />
-      ) : (
-        <>
-          <div className={styles.head}>
-            <SectionLabel>ACC Accountant</SectionLabel>
-            <RevealText className={styles.wrapper__title} text={t('courses')} />
-          </div>
-          <div className={styles.course}>
-            <div className={styles.course__types}>
-              {coursesNavigationList.map((type, index) => (
-                <div
-                  className={classNames(styles.course__types_tabs, {
-                    [styles.course__types_tabs_active]: active === index,
-                  })}
-                  key={type.id}
-                  role="button"
-                  onClick={() => setActive(index)}
-                >
-                  <span>
-                    <type.Icon />
-                  </span>
-                  <span className={styles.course__types_tabs_title}>
-                    {t(type.title)}
-                  </span>
-                </div>
-              ))}
+      <div className={`container ${styles.wrapper}`}>
+        {isOpen ? (
+          <CoursesForm handleBack={handleBack} />
+        ) : (
+          <>
+            <div className={styles.head}>
+              <SectionLabel>ACC Accountant</SectionLabel>
+              <RevealText
+                className={styles.wrapper__title}
+                text={t('courses')}
+              />
             </div>
+            <div className={styles.course}>
+              <div className={styles.course__types}>
+                {coursesNavigationList.map((type, index) => (
+                  <div
+                    className={classNames(styles.course__types_tabs, {
+                      [styles.course__types_tabs_active]: active === index,
+                    })}
+                    key={type.id}
+                    role="button"
+                    onClick={() => setActive(index)}
+                  >
+                    <span>
+                      <type.Icon />
+                    </span>
+                    <span className={styles.course__types_tabs_title}>
+                      {t(type.title)}
+                    </span>
+                  </div>
+                ))}
+              </div>
 
-            <div className={styles.course__info}>
-              <div className={styles.course__info_tabs}>
-                <div
-                  role="button"
-                  onClick={handleToggle}
-                  className={classNames(styles.course__info_tabs_btn, {
-                    [styles.course__info_tabs_btn_active]: isGroup,
-                  })}
-                >
-                  <span>
-                    <GroupIcon />
-                  </span>
-                  <p>{t('grouped')}</p>
+              <div className={styles.course__info}>
+                <div className={styles.course__info_tabs}>
+                  <div
+                    role="button"
+                    onClick={handleToggle}
+                    className={classNames(styles.course__info_tabs_btn, {
+                      [styles.course__info_tabs_btn_active]: isGroup,
+                    })}
+                  >
+                    <span>
+                      <GroupIcon />
+                    </span>
+                    <p>{t('grouped')}</p>
+                  </div>
+                  <div
+                    className={classNames(styles.course__info_tabs_btn, {
+                      [styles.course__info_tabs_btn_active]: !isGroup,
+                    })}
+                    role="button"
+                    onClick={handleToggle}
+                  >
+                    <span>
+                      <PersonalIcon />
+                    </span>
+
+                    <p>{t('individual')}</p>
+                  </div>
                 </div>
-                <div
-                  className={classNames(styles.course__info_tabs_btn, {
-                    [styles.course__info_tabs_btn_active]: !isGroup,
-                  })}
-                  role="button"
-                  onClick={handleToggle}
-                >
+                <CourseContent course={selectedCourse} />
+              </div>
+
+              <div className={styles.course__priceList}>
+                <div className={styles.course__priceList_item}>
                   <span>
-                    <PersonalIcon />
+                    <TimeIcon />
                   </span>
-
-                  <p>{t('individual')}</p>
+                  <span>{t(selectedCourse?.period)}</span>
                 </div>
+                <div className={styles.course__priceList_item}>
+                  <LessonsIcon />
+                  <span>{t(selectedCourse?.lessons)}</span>
+                </div>
+                <div className={styles.course__priceList_item}>
+                  <span>
+                    <PriceIcon />
+                  </span>
+                  <span>{t(selectedCourse?.price)}</span>
+                </div>
+                {selectedCourse?.note && (
+                  <p className={styles.course__priceList_note}>
+                    {t(selectedCourse.note)}
+                  </p>
+                )}
+                <Button
+                  onClick={setIsOpen}
+                  className={styles.course__priceList_login}
+                >
+                  {t('register')}
+                </Button>
               </div>
-              <CourseContent course={selectedCourse} />
             </div>
-
-            <div className={styles.course__priceList}>
-              <div className={styles.course__priceList_item}>
-                <span>
-                  <TimeIcon />
-                </span>
-                <span>{t(selectedCourse?.period)}</span>
-              </div>
-              <div className={styles.course__priceList_item}>
-                <LessonsIcon />
-                <span>{t(selectedCourse?.lessons)}</span>
-              </div>
-              <div className={styles.course__priceList_item}>
-                <span>
-                  <PriceIcon />
-                </span>
-                <span>{t(selectedCourse?.price)}</span>
-              </div>
-              <Button
-                onClick={setIsOpen}
-                className={styles.course__priceList_login}
-              >
-                {t('register')}
-              </Button>
-            </div>
-          </div>
-        </>
-      )}
-    </div>
+          </>
+        )}
+      </div>
     </div>
   );
 };

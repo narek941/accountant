@@ -2,6 +2,7 @@
   background: $ink;
   @extend %section;
   padding-bottom: 160px;
+  overflow: hidden;
 
   @include breakpoint(tablet) {
     padding-bottom: 130px;
@@ -15,144 +16,55 @@
 
 .head {
   @extend %section-head;
+  align-items: flex-start;
+  text-align: left;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+
+  &__row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+    width: 100%;
+
+    @include breakpoint(tablet-l) {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  &__aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    max-width: 420px;
+  }
 }
 
 .title {
   color: $white;
   @extend %display-2;
+  max-width: 720px;
 }
 
-.slider {
-  position: relative;
-
-  &__inner {
-    display: flex;
-    height: 100%;
-  }
-
-  &__item {
-    width: 100%;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-    padding: 32px;
-    border-radius: 16px;
-    background: $white;
-
-    @include breakpoint(tablet-l) {
-      grid-template-columns: 1fr;
-      padding: 20px;
-      gap: 24px;
-    }
-
-    &_wrapper {
-      display: flex !important;
-      flex-direction: column;
-      gap: 20px;
-      padding: 16px 8px;
-      min-width: 0;
-    }
-
-    &_title {
-      @extend %display-3;
-      color: $ink;
-    }
-
-    &_text {
-      display: flex !important;
-      flex-direction: column;
-      gap: 14px;
-      color: $text;
-      @extend %body-s;
-      font-size: 15px;
-
-      > span > p:first-child {
-        color: $ink;
-        font-weight: 500;
-        margin-bottom: 6px;
-      }
-    }
-
-    &_point {
-      position: relative;
-      padding-left: 18px;
-      margin-bottom: 4px;
-
-      &::before {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: 0.6em;
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: $brand;
-      }
-    }
-
-    &_media {
-      display: flex;
-      align-items: center;
-      min-height: 320px;
-      border-radius: 12px;
-      overflow: hidden;
-      background: $surface;
-
-      @include breakpoint(tablet-l) {
-        order: -1;
-        min-height: 220px;
-      }
-    }
-
-    &_img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    &_showBtn {
-      display: none;
-      align-self: flex-start;
-      padding: 0;
-      color: $brand;
-      background: none;
-
-      @include breakpoint(tablet-m) {
-        display: block;
-      }
-    }
-  }
+.lead {
+  @extend %body;
+  color: $on-dark;
 }
 
-.arrow {
-  position: absolute;
-  bottom: -84px;
-  left: calc(50% - 60px);
-  z-index: 2;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  cursor: pointer;
-  transform: rotate(-90deg);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  transition: background-color 0.3s ease, border-color 0.3s ease;
-  @extend %flex-center;
+.button {
+  @extend %btn-accent;
+  gap: 12px;
 
-  &:hover {
-    background: $accent;
-    border-color: $accent;
-    svg path {
-      fill: $accent-ink;
-    }
-  }
-
-  &__next {
-    left: calc(50% + 8px);
-    transform: rotate(90deg);
+  svg {
+    width: 18px;
+    height: 18px;
   }
 
   svg path {
-    fill: $white;
+    fill: currentColor;
   }
 }

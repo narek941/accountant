@@ -83,7 +83,6 @@
   "the_course_is_for_you": "Курс для вас, если:",
   "request_sent": "Ваша заявка отправлена",
   "request_not_sent": "Ваш запрос не был отправлен, повторите попытку позже.",
-
   "course_introduction_to_accounting_info_step_one": "Мы предлагаем АВТОРСКИЙ курс бухгалтерского учета, который позволит Вам в короткие сроки получить практические знания в сфере после прохождения курса.",
   "course_introduction_to_accounting_info_step_two": "Курс бухгалтерского учета может подойти вам, если:",
   "course_introduction_to_accounting_info_step_one_": "Вы заинтересованы в финансах и хотите получить более глубокое понимание финансового управления, принципов бухгалтерского учета и финансовой отчетности.",
@@ -101,7 +100,7 @@
   "course_introduction_to_accounting_group_schedule_step_three": "",
   "course_introduction_to_accounting_group_period": "5 месяца",
   "course_introduction_to_accounting_group_lessons": " 9 уроков в месяц/ 2 часа",
-  "course_introduction_to_accounting_group_price": "35 000 драм",
+  "course_introduction_to_accounting_group_price": "40 000 драм/мес",
   "course_introduction_to_accounting_individual_schedule_title": "Всего за 4 месяцев вы научитесь",
   "course_introduction_to_accounting_individual_schedule_step_one": "Финансовый учет (IAS)` 10 часов,",
   "course_introduction_to_accounting_individual_schedule_step_two": "Налоговый учет` 15 часов,",
@@ -109,7 +108,6 @@
   "course_introduction_to_accounting_individual_period": "3.5-4 месыацев",
   "course_introduction_to_accounting_individual_lessons": "9 уроков в месяц/ 2 часа",
   "course_introduction_to_accounting_individual_price": "80 000 драм",
-
   "course_advanced_accounting_info_step_one": "У вас нет высшего образования, но вы хотите освоить профессию,",
   "course_advanced_accounting_info_step_two": "Вы закончили университет, но не можете найти хорошую работу,",
   "course_advanced_accounting_info_step_three": "Хочешь работать по свободному графику և с несколькими организациями (фриланс),",
@@ -133,7 +131,6 @@
   "course_advanced_accounting_individual_period": "7 месяца",
   "course_advanced_accounting_individual_lessons": "3 уроков / 10 часов",
   "course_advanced_accounting_individual_price": "125 000 др․",
-
   "course_microsoft_excel_info_step_one": "У вас нет высшего образования, но вы хотите освоить профессию,",
   "course_microsoft_excel_info_step_two": "Вы закончили университет, но не можете найти хорошую работу,",
   "course_microsoft_excel_info_step_three": "Хочешь работать по свободному графику և с несколькими организациями (фриланс),",
@@ -157,7 +154,6 @@
   "course_microsoft_excel_individual_period": "1 месяца",
   "course_microsoft_excel_individual_lessons": "уроков / часов",
   "course_microsoft_excel_individual_price": "др․",
-
   "news_introduction_to_accounting_title": "Спешите записаться на курс введение в бухгалтерский учет",
   "news_introduction_to_accounting_course_subtitle_one": "Курс включают:",
   "news_introduction_to_accounting_course_subtitle_one_step_one": "общая бухгалтерская информация",
@@ -170,7 +166,6 @@
   "news_introduction_to_accounting_course_subtitle_five_step_one": "год практических консультаций",
   "news_introduction_to_accounting_course_subtitle_five_step_two": "возможность стажировки в нашем офисе",
   "news_introduction_to_accounting_course_subtitle_six": "По окончании курса выдается сертификат",
-
   "news_advanced_accounting_title": "Спешите записаться на курс расширенный бухгалтерский учет",
   "news_advanced_accounting_course_subtitle_one": "Курс включают:",
   "news_advanced_accounting_course_subtitle_one_step_one": "общая бухгалтерская информация",
@@ -183,7 +178,6 @@
   "news_advanced_accounting_course_subtitle_five_step_one": "год практических консультаций",
   "news_advanced_accounting_course_subtitle_five_step_two": "возможность стажировки в нашем офисе",
   "news_advanced_accounting_course_subtitle_six": "По окончании курса выдается сертификат",
-
   "news_microsoft_excel_title": "Спешите записаться на курс Microsoft Excel",
   "news_microsoft_excel_course_subtitle_one": "Курс включают:",
   "news_microsoft_excel_course_subtitle_one_step_one": "общая бухгалтерская информация",
@@ -196,27 +190,23 @@
   "news_microsoft_excel_course_subtitle_five_step_one": "год практических консультаций",
   "news_microsoft_excel_course_subtitle_five_step_two": "возможность стажировки в нашем офисе",
   "news_microsoft_excel_course_subtitle_six": "По окончании курса выдается сертификат",
-
   "vacancies_clerk_step_one": "опыт работы 6-12 месяцев",
   "vacancies_clerk_step_two": "AS Accountant 7: Бухгалтерия և складской блок գերազանց Отличное знание программы E-invoicing",
   "vacancies_clerk_step_three": "Базовые знания Microsoft Excel",
   "vacancies_clerk_step_four": "Найм, увольнение, документальное оформление сотрудников",
   "vacancies_clerk_step_five": "Большое желание работать в команде և учиться",
-
   "vacancies_accountant_step_one": "1-3 года опыта работы",
   "vacancies_accountant_step_two": "Отличное знание программ AS Accountant, AS Trading, E-Invoicing.",
   "vacancies_accountant_step_three": "Знание Трудового և Налогового кодекса",
   "vacancies_accountant_step_four": "Расчет стоимости, сдача отчетности ЕАЭС",
   "vacancies_accountant_step_five": "Отличное владение Microsoft Excel",
   "vacancies_accountant_step_six": "Стремление работать в команде գրանց для профессионального роста",
-
   "vacancies_general_accountant_step_one": "3+ года опыта работы",
   "vacancies_general_accountant_step_two": "Отличное знание бухгалтерских и торговых программ AS",
   "vacancies_general_accountant_step_three": "Отличное знание налогового и трудового законодательства",
   "vacancies_general_accountant_step_four": "Опыт управления командой",
   "vacancies_general_accountant_step_five": "Опыт работы с клиентами",
   "vacancies_general_accountant_step_six": "Аналитическое мышление",
-
   "vacancies_accounting_trainer_step_one": "Опыт преподавания",
   "vacancies_accounting_trainer_step_two": "Отличное знание налогового и трудового кодексов",
   "vacancies_accounting_trainer_step_three": "Отличное знание торговой программы AS Accountant",
@@ -246,7 +236,6 @@
   "introduction_to_microsoft_5": "В ходе проекта предоставляются практические задачи и примеры",
   "introduction_to_microsoft_6": "Студенты также получат скидку на другие наши курсы (в зависимости от курса)",
   "introduction_to_microsoft_7": "Выдается сертификат",
-
   "hero_badge": "Ваш надежный партнер в налоговой сфере",
   "hero_title": "Ваш надежный партнер",
   "hero_title_accent": "в налоговой сфере и в бизнесе",
@@ -269,5 +258,9 @@
   "stat_followers": "Подписчиков в Facebook",
   "fb_title": "Наши новости в Facebook",
   "fb_text": "Следите за нашей страницей, чтобы первыми узнавать о курсах и новостях.",
-  "fb_follow": "Подписаться в Facebook"
+  "fb_follow": "Подписаться в Facebook",
+  "ig_title": "Наши будни в Instagram",
+  "ig_text": "Фото и видео из нашего офиса, с курсов и из жизни команды.",
+  "ig_follow": "Подписаться в Instagram",
+  "course_introduction_to_accounting_group_note": "Группы в 11:00, 16:00 и 19:00. При условиях, установленных законом, — возврат подоходного налога до 100 000 драм."
 }

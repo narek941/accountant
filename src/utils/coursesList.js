@@ -35,6 +35,7 @@ export const coursesNavigationList = [
       period: 'course_introduction_to_accounting_group_period',
       lessons: 'course_introduction_to_accounting_group_lessons',
       price: 'course_introduction_to_accounting_group_price',
+      note: 'course_introduction_to_accounting_group_note',
     },
     personalCourse: {
       content: [

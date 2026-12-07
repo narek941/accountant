@@ -56,7 +56,9 @@
         background: $white;
         color: $ink;
         cursor: pointer;
-        transition: background-color 0.3s ease, color 0.3s ease;
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease;
 
         @include breakpoint(tablet-l) {
           min-width: 240px;
@@ -135,7 +137,9 @@
           border-radius: 8px;
           cursor: pointer;
           color: $text;
-          transition: background-color 0.3s ease, color 0.3s ease;
+          transition:
+            background-color 0.3s ease,
+            color 0.3s ease;
 
           @include breakpoint(tablet-m) {
             flex: 1;
@@ -211,6 +215,13 @@
       }
       @include breakpoint(tablet-l) {
         grid-column: auto;
+      }
+
+      &_note {
+        padding: 14px 0 4px;
+        font-size: 14px;
+        line-height: 1.5;
+        color: $on-dark;
       }
 
       &_item {

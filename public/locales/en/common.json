@@ -51,8 +51,8 @@
   "more": "More",
   "less": "Less",
   "next": "Next",
-  "oops":"Page not found",
-  "goToHomePage":"Home",
+  "oops": "Page not found",
+  "goToHomePage": "Home",
   "accounting_services": "Accounting services",
   "reporting": "Reporting",
   "tax_planning": "Tax planning, optimization of the tax burden",
@@ -75,7 +75,6 @@
   "the_course_is_for_you": "The training is for you if:",
   "request_sent": "Your request has been sent",
   "request_not_sent": "Your request has not been sent, please try again later.",
-
   "course_introduction_to_accounting_info_step_one": "You do not have a higher education, but you want to study,",
   "course_introduction_to_accounting_info_step_two": "you've graduated from a university, but you can not find a good job,",
   "course_introduction_to_accounting_info_step_three": "want to work part-time with several organizations (freelance)",
@@ -91,7 +90,7 @@
   "course_introduction_to_accounting_group_schedule_step_three": "AS and Practice: 20 hours",
   "course_introduction_to_accounting_group_period": "2 months",
   "course_introduction_to_accounting_group_lessons": "20 lesson / 10 hour",
-  "course_introduction_to_accounting_group_price": "35 000 dr.",
+  "course_introduction_to_accounting_group_price": "40,000 AMD/month",
   "course_introduction_to_accounting_individual_schedule_title": "You will learn in 4 months",
   "course_introduction_to_accounting_individual_schedule_step_one": "Financial Accounting (IAS)` 10 hours,",
   "course_introduction_to_accounting_individual_schedule_step_two": "Tax accounting (IAS)` 2 hours,",
@@ -99,7 +98,6 @@
   "course_introduction_to_accounting_individual_period": "5 months",
   "course_introduction_to_accounting_individual_lessons": "10 lesson / 50 hour",
   "course_introduction_to_accounting_individual_price": "305 000 dr.",
-
   "course_advanced_accounting_info_step_one": "You do not have a higher education, but you want to study,",
   "course_advanced_accounting_info_step_two": "you've graduated from a university, but you can not find a good job,",
   "course_advanced_accounting_info_step_three": "want to work part-time with several organizations (freelance)",
@@ -123,7 +121,6 @@
   "course_advanced_accounting_individual_period": "5 months",
   "course_advanced_accounting_individual_lessons": "10 lesson / 50 hour",
   "course_advanced_accounting_individual_price": "305 000 dr.",
-
   "course_microsoft_excel_info_step_one": "You do not have a higher education, but you want to study,",
   "course_microsoft_excel_info_step_two": "you've graduated from a university, but you can not find a good job,",
   "course_microsoft_excel_info_step_three": "want to work part-time with several organizations (freelance)",
@@ -147,7 +144,6 @@
   "course_microsoft_excel_individual_period": "5 months",
   "course_microsoft_excel_individual_lessons": "10 lesson / 50 hour",
   "course_microsoft_excel_individual_price": "305 000 dr.",
-
   "news_introduction_to_accounting_title": "Hurry up to register for accounting course from 0",
   "news_introduction_to_accounting_course_subtitle_one": "The courses include:",
   "news_introduction_to_accounting_course_subtitle_one_step_one": "general accounting information",
@@ -160,7 +156,6 @@
   "news_introduction_to_accounting_course_subtitle_five_step_one": "one year practical consultation",
   "news_introduction_to_accounting_course_subtitle_five_step_two": "internship opportunity in our office",
   "news_introduction_to_accounting_course_subtitle_six": "A certificate is issued at the end of the course",
-
   "news_advanced_accounting_title": "Hurry up to register for advanced accounting",
   "news_advanced_accounting_course_subtitle_one": "The courses include:",
   "news_advanced_accounting_course_subtitle_one_step_one": "general accounting information",
@@ -173,7 +168,6 @@
   "news_advanced_accounting_course_subtitle_five_step_one": "one year of practice",
   "news_advanced_accounting_course_subtitle_five_step_two": "internship opportunity in our office",
   "news_advanced_accounting_course_subtitle_six": "A certificate is issued at the end of the course",
-
   "news_microsoft_excel_title": "Hurry up to register for microsoft excel course",
   "news_microsoft_excel_course_subtitle_one": "The courses include:",
   "news_microsoft_excel_course_subtitle_one_step_one": "general accounting information",
@@ -186,31 +180,26 @@
   "news_microsoft_excel_course_subtitle_five_step_one": "one year of practice",
   "news_microsoft_excel_course_subtitle_five_step_two": "internship opportunity in our office",
   "news_microsoft_excel_course_subtitle_six": "A certificate is issued at the end of the course",
-
   "vacancies_clerk_step_one": "6-12 months work experience",
   "vacancies_clerk_step_two": "AS Accountant 7: Accounting և warehouse block գերազանց Excellent knowledge of E-invoicing program",
   "vacancies_clerk_step_three": "Microsoft Excel Basic Knowledge",
   "vacancies_clerk_step_four": "Hiring, firing, documenting employees",
   "vacancies_clerk_step_five": "Great desire to work in a team և to learn",
-
   "vacancies_accountant_step_one": "1-3 years of work experience",
   "vacancies_accountant_step_two": "Excellent knowledge of AS Accountant, AS trading, E-Invoicing programs",
   "vacancies_accountant_step_three": "Knowledge of the Labor և Tax Code",
   "vacancies_accountant_step_four": "Cost calculation, submission of EEU reports",
   "vacancies_accountant_step_five": "Excellent command of Microsoft Excel",
   "vacancies_accountant_step_six": "Striving to work in a team գրանց to register professional growth",
-
   "vacancies_general_accountant_step_one": "3+ years of work experience",
   "vacancies_general_accountant_step_two": "Excellent knowledge of AS accounting and trading programs",
   "vacancies_general_accountant_step_three": "Excellent knowledge of tax and labor laws",
   "vacancies_general_accountant_step_four": "Team management experience",
   "vacancies_general_accountant_step_five": "Customer experience",
   "vacancies_general_accountant_step_six": "Analytical thinking",
-
   "vacancies_accounting_trainer_step_one": "Teaching experience",
   "vacancies_accounting_trainer_step_two": "Excellent knowledge of tax and labor codes",
   "vacancies_accounting_trainer_step_three": "Excellent knowledge of AS Accountant trading program",
-
   "hero_badge": "Your reliable partner in tax matters",
   "hero_title": "Your trusted partner",
   "hero_title_accent": "in tax and business",
@@ -233,5 +222,9 @@
   "stat_followers": "Facebook followers",
   "fb_title": "Our news on Facebook",
   "fb_text": "Follow our page to be the first to hear about courses and news.",
-  "fb_follow": "Follow on Facebook"
+  "fb_follow": "Follow on Facebook",
+  "ig_title": "Our days on Instagram",
+  "ig_text": "Photos and videos from our office, our courses and our team.",
+  "ig_follow": "Follow on Instagram",
+  "course_introduction_to_accounting_group_note": "Groups at 11:00, 16:00 and 19:00. Up to 100,000 AMD income tax refund under the conditions set by law."
 }
