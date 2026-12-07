@@ -7,7 +7,6 @@ import {
   FACEBOOK_LINK,
   LINKEDIN_LINK,
   INSTAGRAM_LINK,
-  SHELLLOGIX_LINK,
   PHONE_NUMBER_LINK,
 } from 'constants/index';
 import { ScrollView } from 'components/index';
@@ -106,12 +105,7 @@ const FooterContainer = () => {
 
       <div className={`container ${styles.bottom}`}>
         <p>{t('copyright')}</p>
-        <p>
-          Powered by{' '}
-          <a href={SHELLLOGIX_LINK} target="_blank" rel="noreferrer">
-            Shelllogix
-          </a>
-        </p>
+        <p>Powered by Narek Kolyan</p>
       </div>
 
       <div
