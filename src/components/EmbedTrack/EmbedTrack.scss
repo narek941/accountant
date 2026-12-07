@@ -10,7 +10,7 @@
   justify-content: flex-end;
   gap: 12px;
 
-  @include breakpoint(mobile) {
+  @include breakpoint(tablet) {
     display: none;
   }
 }
@@ -34,6 +34,8 @@
   svg {
     width: 18px;
     height: 18px;
+    // The icon points up: turn it to point right.
+    transform: rotate(90deg);
   }
 
   &:hover {
@@ -43,7 +45,7 @@
   }
 
   &__prev svg {
-    transform: rotate(180deg);
+    transform: rotate(-90deg);
   }
 }
 
@@ -92,7 +94,8 @@
     width: 100%;
     height: 100%;
     border: 0;
-    background: $white;
+    // Transparent so the link underneath shows until the post loads.
+    background: transparent;
   }
 }
 
