@@ -7,6 +7,7 @@ import {
   FACEBOOK_LINK,
   LINKEDIN_LINK,
   INSTAGRAM_LINK,
+  PORTFOLIO_LINK,
   PHONE_NUMBER_LINK,
 } from 'constants/index';
 import { ScrollView } from 'components/index';
@@ -105,7 +106,12 @@ const FooterContainer = () => {
 
       <div className={`container ${styles.bottom}`}>
         <p>{t('copyright')}</p>
-        <p>Powered by Narek Kolyan</p>
+        <p>
+          Powered by{' '}
+          <a href={PORTFOLIO_LINK} target="_blank" rel="noopener noreferrer">
+            Narek Kolyan
+          </a>
+        </p>
       </div>
 
       <div
