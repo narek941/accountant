@@ -1,12 +1,12 @@
 {
-  "name": "accountant-front",
-  "short_name": "Accountant",
-  "description": "Accountant",
+  "name": "ACC Accountant",
+  "short_name": "ACC Accountant",
+  "description": "Accounting services in Yerevan",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "theme_color": "#bf9425",
-  "background_color": "#bf9425",
+  "theme_color": "#0a1233",
+  "background_color": "#0a1233",
   "scope": "/",
   "splash_pages": null
 }

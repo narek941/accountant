@@ -2,12 +2,12 @@ import React, { useState, useRef, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 
-import { getCookie } from 'libraries/index';
 import { noop } from 'utils/index';
 import { useOutsideClick } from 'hooks/index';
 
 import styles from './LanguageDrop.scss';
 
+import { i18n } from '../../../i18n';
 import { ArrowIcon } from '../../icons';
 
 const LanguageDrop = ({ data, handleFlags }) => {
@@ -15,14 +15,16 @@ const LanguageDrop = ({ data, handleFlags }) => {
   const [isLoad, setIsLoad] = useState(false);
 
   const [isOpen, setIsOpen] = useState(false);
-  const [activeIndex, setActiveIndex] = useState(data[0].index);
+  const [activeIndex, setActiveIndex] = useState(0);
   const ActiveIcon = data[activeIndex].IconCircle;
   const ActiveIconMain = data[activeIndex].Icon;
 
   useEffect(() => {
-    const cookieLang = getCookie('next-i18next');
-    const activeLanguage = data.findIndex((item) => item.code === cookieLang);
-    setActiveIndex(activeLanguage);
+    const activeLanguage = data.findIndex(
+      (item) => item.code === i18n.language,
+    );
+    // Unknown language: fall back to the default.
+    setActiveIndex(activeLanguage === -1 ? 0 : activeLanguage);
     setIsLoad(true);
   }, [data]);
 

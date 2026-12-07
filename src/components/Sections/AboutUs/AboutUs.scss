@@ -1,110 +1,146 @@
+.section {
+  background:
+    radial-gradient(
+      70% 60% at 50% 0%,
+      rgba(59, 85, 196, 0.35),
+      transparent 70%
+    ),
+    $navy-900;
+  color: $white;
+  @extend %section;
+  padding-bottom: 80px;
+}
+
 .wrapper {
   display: flex;
   flex-direction: column;
 }
+
+.head {
+  @extend %section-head;
+}
+
 .title {
-  color: $blue-100;
-  margin: 0 auto 56px;
-  text-align: center;
-  @extend %semiBold-32;
-  @include breakpoint(tablet-l) {
-    margin: 0 auto 24px;
-  }
-  @include breakpoint(tablet-m) {
-    font-weight: 600;
-    line-height: 32px;
+  color: $white;
+  @extend %display-2;
+
+  em {
+    color: $accent;
   }
 }
+
+.lead {
+  color: $on-dark;
+  max-width: 560px;
+  @extend %body;
+}
+
 .content {
-  gap: 50px;
-  flex: 1;
-  display: flex;
-  justify-content: space-between;
-  @include breakpoint(tablet) {
-    display: block;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+
+  @include breakpoint(tablet-l) {
+    grid-template-columns: 1fr;
   }
+
   &__contact {
-    width: 100%;
-    @include breakpoint(tablet) {
-      gap: 38px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    padding: 12px 28px;
+    border-radius: 16px;
+    background: $navy-800;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+
+    &__routes {
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      h3 {
-        margin: 0;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 0;
+      color: $white;
+      font-size: 15px;
+      transition: color 0.25s ease;
+
+      & + & {
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      small {
+        display: block;
+        font-size: 12px;
+        color: $on-dark;
+        margin-bottom: 2px;
+      }
+
+      &:hover {
+        color: $accent;
       }
     }
-    @include breakpoint(tablet-m) {
-      flex-direction: column-reverse;
-    }
-  }
-  &__info {
-    color: $black;
-    @include breakpoint(tablet) {
-      width: 100%;
-      max-width: 304px;
-    }
-    &__header {
-      color: $blue-100;
-      margin-top: 27px;
-      @extend %semiBold-20;
-    }
-    &__routes {
-      padding: 14px 0;
-      gap: 5px;
-      @extend %flex-align;
+
+    &__icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+
+      svg {
+        width: 20px;
+        height: 20px;
+        path {
+          fill: $accent;
+        }
+      }
     }
   }
 }
+
+.card {
+  padding: 40px;
+  border-radius: 16px;
+  background: $white;
+  color: $ink;
+
+  @include breakpoint(tablet-m) {
+    padding: 24px;
+  }
+
+  &__title {
+    @extend %display-3;
+    margin-bottom: 24px;
+  }
+}
+
 .form {
   width: 100%;
-  height: fit-content;
-  max-width: 574px;
-  @extend %shadow;
-  @extend %form;
-  @extend %blur;
 
-  @include breakpoint(tablet) {
-    margin-bottom: 27px;
-  }
   &_submit {
+    @extend %btn-dark;
     width: 100%;
-    color: $white;
-    padding: 13.5px 0;
-    transition: background-color 0.3s ease-in, color 0.3s ease-in-out;
-    border-radius: 8px;
-    background-color: $blue-100;
-    @extend %regular-16;
-
-    &:disabled {
-      color: $grey-200;
-      @extend %blur;
-      @extend %shadow;
-    }
+    margin-top: 8px;
   }
 }
+
+.mapCard {
+  flex: 1;
+  min-height: 260px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: $navy-800;
+}
+
 .map {
   width: 100%;
-  height: 260px;
-  overflow: hidden;
-  max-width: 587px;
-  border-radius: 8px;
-}
-.copyright {
-  margin: 60px 0 24px;
-  @include breakpoint(tablet) {
-    margin: 16px 0;
-  }
-  p {
-    @extend %regular-12;
-    text-align: center;
-    margin-right: 6px;
-  }
-  a {
-    @extend %regular-12;
-    text-align: center;
-    margin-left: 3px;
-    color: $black;
-    text-decoration: underline !important;
-  }
+  height: 100%;
+  min-height: 260px;
 }

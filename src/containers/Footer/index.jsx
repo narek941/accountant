@@ -1,175 +1,130 @@
-import React, { useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import classNames from 'classnames';
-import { useSelector } from 'react-redux';
-import useWindowSize from 'hooks/useWindowSize';
+
 import {
-  LOCATION_LINK,
-  PHONE_NUMBER_LINK,
   MAIL_LINK,
+  LOCATION_LINK,
   FACEBOOK_LINK,
   LINKEDIN_LINK,
   INSTAGRAM_LINK,
+  PORTFOLIO_LINK,
+  PHONE_NUMBER_LINK,
 } from 'constants/index';
-import { ScrollView, NextLink } from 'components/index';
+import { ScrollView } from 'components/index';
+import { I18nContext } from 'context/index';
+import { navigationList, sectionsList } from 'utils/index';
 
 import styles from './Footer.scss';
 
-import { selectIndex } from '../../store/selectors/mainSelectors';
 import {
   FbIcon,
-  MailIcon,
   ArrowIcon,
-  PhoneIcon,
-  LocationIcon,
+  LogoIcon,
   LinkedinIcon,
   InstagramIcon,
 } from '../../icons';
 
+const socials = [
+  { id: 'facebook', href: FACEBOOK_LINK, Icon: FbIcon, label: 'Facebook' },
+  {
+    id: 'instagram',
+    href: INSTAGRAM_LINK,
+    Icon: InstagramIcon,
+    label: 'Instagram',
+  },
+  { id: 'linkedin', href: LINKEDIN_LINK, Icon: LinkedinIcon, label: 'LinkedIn' },
+];
+
 const FooterContainer = () => {
-  const activeIndexObj = useSelector(selectIndex);
-  const [isOpen, setIsOpen] = useState(false);
-  const [isDisable, setIsDisable] = useState(false);
-  const isOpenHandler = () => setIsOpen(!isOpen);
-  const targetBlank = '_blank';
-  const isNextNull = !activeIndexObj.next;
-  const { isDesktop } = useWindowSize();
+  const t = useContext(I18nContext);
+  const top = sectionsList[0].id;
+  const [showTop, setShowTop] = useState(false);
 
-  const handleDisable = () => {
-    setIsDisable(true);
-    setTimeout(() => {
-      setIsDisable(false);
-    }, 300);
-  };
-
-  const checkNextLink = isNextNull
-    ? activeIndexObj.current
-    : activeIndexObj.next;
-
-  const isPrevNull = !activeIndexObj.prev;
-
-  const checkPrevLink = isPrevNull
-    ? activeIndexObj.current
-    : activeIndexObj.prev;
-
-  const checkedIndex =
-    activeIndexObj.index < 10
-      ? `0${activeIndexObj.index}`
-      : activeIndexObj.index;
-
-  const arrowUpStyles = classNames(styles.routes__item, {
-    [styles.routes__item_disable]: !activeIndexObj.index || isNextNull,
-    [styles.click_disable]: isDisable,
-  });
-
-  const arrowDownStyles = classNames(styles.routes__item, {
-    [styles.routes__item_disable]: !activeIndexObj.index || isPrevNull,
-    [styles.click_disable]: isDisable,
-  });
+  useEffect(() => {
+    const onScroll = () => setShowTop(window.scrollY > window.innerHeight);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
     <footer className={styles.container}>
-      <div
-        className={classNames(`container ${styles.wrapper}`, {
-          [styles.wrapper_reverse]: isOpen || !isDesktop,
-        })}
-      >
-        {!isOpen && isDesktop && (
-          <div className={styles.routes}>
-            <div className={styles.routes__item}>
-              <span>{activeIndexObj.index ? checkedIndex : '--'}</span>
-            </div>
-            <div
-              role="button"
-              onClick={handleDisable}
-              className={arrowUpStyles}
-            >
-              <ScrollView link={checkNextLink} className={styles.scrollButton}>
-                <ArrowIcon className={styles.routes__rotate} />
-              </ScrollView>
-            </div>
-            <div
-              role="button"
-              onClick={handleDisable}
-              className={arrowDownStyles}
-            >
-              <ScrollView link={checkPrevLink} className={styles.scrollButton}>
-                <ArrowIcon />
-              </ScrollView>
-            </div>
-          </div>
-        )}
-        <div
-          className={classNames(styles.routes, {
-            [styles.wrapper__animation]: isOpen || !isDesktop,
-          })}
-        >
-          <div
-            className={classNames(
-              styles.routes__item,
-              styles.routes__item_link,
-            )}
-          >
-            <NextLink href={LOCATION_LINK} target={targetBlank}>
-              <LocationIcon />
-            </NextLink>
-          </div>
-          <div
-            className={classNames(
-              styles.routes__item,
-              styles.routes__item_link,
-            )}
-          >
-            <NextLink href={`tel:${PHONE_NUMBER_LINK}`}>
-              <PhoneIcon />
-            </NextLink>
-          </div>
-          <div
-            className={classNames(
-              styles.routes__item,
-              styles.routes__item_link,
-            )}
-          >
-            <NextLink href={`mailto:${MAIL_LINK}`}>
-              <MailIcon />
-            </NextLink>
-          </div>
-        </div>
-        <div
-          className={classNames(styles.routes, {
-            [styles.wrapper__animation]: isOpen || !isDesktop,
-          })}
-        >
-          <div className={styles.routes__item}>
-            <NextLink href={FACEBOOK_LINK} target={targetBlank}>
-              <FbIcon />
-            </NextLink>
-          </div>
-          <div className={styles.routes__item}>
-            <NextLink href={INSTAGRAM_LINK} target={targetBlank}>
-              <InstagramIcon />
-            </NextLink>
-          </div>
-          <div className={styles.routes__item}>
-            <NextLink href={LINKEDIN_LINK} target={targetBlank}>
-              <LinkedinIcon />
-            </NextLink>
+      <div className={`container ${styles.wrapper}`}>
+        <div className={styles.brand}>
+          <ScrollView link={top} className={styles.logo}>
+            <LogoIcon />
+          </ScrollView>
+          <p>
+            {t('hero_title')} <em>{t('hero_title_accent')}</em>
+          </p>
+          <div className={styles.socials}>
+            {socials.map(({ id, href, Icon, label }) => (
+              <a
+                key={id}
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={label}
+                className={styles.socials__item}
+              >
+                <Icon />
+              </a>
+            ))}
           </div>
         </div>
 
-        {isDesktop && (
-          <div
-            className={classNames(styles.wrapper__switcher, {
-              [styles.wrapper__switcher_active]: isOpen,
-            })}
+        <div className={styles.column}>
+          <p className={styles.column__title}>{t('footer_navigation')}</p>
+          {navigationList.map(({ id, name, link }) => (
+            <ScrollView key={id} link={link} className={styles.column__link}>
+              {t(name)}
+            </ScrollView>
+          ))}
+        </div>
+
+        <div className={styles.column}>
+          <p className={styles.column__title}>{t('contacts')}</p>
+          <a className={styles.column__link} href={`mailto:${MAIL_LINK}`}>
+            {MAIL_LINK}
+          </a>
+          <a
+            className={styles.column__link}
+            href={`tel:${PHONE_NUMBER_LINK.replace(/\s/g, '')}`}
           >
-            <ArrowIcon
-              onClick={isOpenHandler}
-              className={styles.wrapper__switcher_close}
-            />
-          </div>
-        )}
+            {PHONE_NUMBER_LINK}
+          </a>
+          <a
+            className={styles.column__link}
+            href={LOCATION_LINK}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {t('full_address')}
+          </a>
+        </div>
+      </div>
+
+      <div className={`container ${styles.bottom}`}>
+        <p>{t('copyright')}</p>
+        <p>
+          Powered by{' '}
+          <a href={PORTFOLIO_LINK} target="_blank" rel="noopener noreferrer">
+            Narek Kolyan
+          </a>
+        </p>
+      </div>
+
+      <div
+        className={classNames(styles.toTop, {
+          [styles.toTop_visible]: showTop,
+        })}
+      >
+        <ScrollView link={top} className={styles.toTop__btn}>
+          <ArrowIcon aria-label={t('back_to_top')} />
+        </ScrollView>
       </div>
     </footer>
   );
 };
+
 export default FooterContainer;

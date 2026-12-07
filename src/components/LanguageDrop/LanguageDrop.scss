@@ -5,15 +5,16 @@
 .header {
   gap: 5px;
   width: 100%;
-  color: $blue-100;
+  color: $white;
   cursor: pointer;
-  padding: 13px;
+  padding: 10px 14px;
+  min-height: 44px;
   transition: background-color 0.2s ease-in;
   user-select: none;
-  border-radius: 24px;
+  border-radius: 6px;
   text-transform: capitalize;
-  min-width: 88.39px;
-  @extend %blur;
+  min-width: 76px;
+  background: rgba(255, 255, 255, 0.08);
   @extend %flex-center;
 
   @include breakpoint(tablet) {
@@ -21,8 +22,8 @@
   }
 
   &__open {
-    border-radius: 24px 24px 0px 0px;
-    background-color: $grey-100;
+    border-radius: 6px 6px 0 0;
+    background-color: rgba(255, 255, 255, 0.16);
   }
 
   &__icon {
@@ -33,7 +34,7 @@
       display: none;
     }
     path {
-      fill: $blue-100;
+      fill: $white;
     }
   }
 
@@ -64,9 +65,11 @@
   overflow-y: auto;
   overflow-x: hidden;
   max-height: 192px;
-  background: $grey-100;
+  width: 100%;
+  background: $white;
   transition: font-weight 0.3s ease-in;
-  border-radius: 0px 0px 24px 24px;
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 12px 30px rgba(10, 18, 51, 0.25);
   text-transform: capitalize;
 
   &::-webkit-scrollbar {
@@ -74,15 +77,15 @@
   }
 
   &::-webkit-scrollbar-thumb {
-    background: $blue-300;
+    background: $line;
     border-radius: 16px;
   }
 
   &__item {
     gap: 5px;
-    color: $blue-100;
+    color: $navy-900;
     cursor: pointer;
-    padding: 13px;
+    padding: 10px 14px;
     @extend %flex-align;
     @extend %regular-16;
 

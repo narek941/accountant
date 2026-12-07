@@ -1,23 +1,15 @@
 import shortid from 'shortid';
 
 import {
-  // EnglishFlagCircle,
+  EnglishFlagCircle,
   RussianFlagCircle,
-  // EnglishFlag,
+  EnglishFlag,
   RussianFlag,
   ArmenianFlag,
   ArmenianFlagCircle,
 } from '../icons';
 
 const languageList = [
-  // {
-  //   id: shortid.generate(),
-  //   index: 0,
-  //   Icon: EnglishFlag,
-  //   IconCircle: EnglishFlagCircle,
-  //   code: 'en',
-  //   nativeCode: 'eng',
-  // },
   {
     id: shortid.generate(),
     Icon: ArmenianFlag,
@@ -34,7 +26,14 @@ const languageList = [
     code: 'ru',
     nativeCode: 'Ру',
   },
- 
+  {
+    id: shortid.generate(),
+    index: 3,
+    Icon: EnglishFlag,
+    IconCircle: EnglishFlagCircle,
+    code: 'en',
+    nativeCode: 'Eng',
+  },
 ];
 
 export default languageList;

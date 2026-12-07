@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import Router from 'next/router';
+import Script from 'next/script';
 import PropTypes from 'prop-types';
 import NextNprogress from 'nextjs-progressbar';
 
@@ -25,10 +26,15 @@ const MyApp = ({ Component, pageProps, t }) => {
     <I18nContext.Provider value={t}>
       <NextNprogress
         height={3}
-        color="#BF9425"
+        color="#d1ff68"
         options={{ showSpinner: false }}
       />
       <Component {...pageProps} />
+      <Script
+        src="https://armenian-rag-chatbot.vercel.app/widget.js"
+        strategy="lazyOnload"
+        data-color="#111c4a"
+      />
     </I18nContext.Provider>
   );
 };

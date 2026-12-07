@@ -1,13 +1,18 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import Particles from 'react-tsparticles';
 
-const CanvasContainer = () => (
+// The firm's network-of-dots motif, now drawn inside the hero's visual
+// panel instead of behind the whole page.
+const CanvasContainer = ({ className }) => (
   <Particles
     id="tsparticles"
+    className={className}
     options={{
+      fullScreen: { enable: false },
       background: {
         color: {
-          value: '#fbfafa',
+          value: 'transparent',
         },
       },
       fpsLimit: 30,
@@ -19,11 +24,15 @@ const CanvasContainer = () => (
           },
           onHover: {
             enable: true,
-            mode: 'push',
+            mode: 'grab',
           },
           resize: true,
         },
         modes: {
+          grab: {
+            distance: 200,
+            links: { opacity: 0.7 },
+          },
           bubble: {
             distance: 140,
             duration: 2,
@@ -41,13 +50,13 @@ const CanvasContainer = () => (
       },
       particles: {
         color: {
-          value: '#243b98',
+          value: ['#3b55c4', '#d1ff68'],
         },
         links: {
-          color: '#243b98',
-          distance: 300,
+          color: '#6f84d8',
+          distance: 260,
           enable: true,
-          opacity: 0.5,
+          opacity: 0.35,
           width: 1,
         },
         collisions: {
@@ -66,22 +75,30 @@ const CanvasContainer = () => (
             enable: true,
             area: 1000,
           },
-          value: 50,
+          value: 34,
         },
         opacity: {
-          value: 0.5,
+          value: 0.55,
         },
         shape: {
           type: 'circle',
         },
         size: {
           random: true,
-          value: 25,
+          value: 14,
         },
       },
       detectRetina: true,
     }}
   />
 );
+
+CanvasContainer.propTypes = {
+  className: PropTypes.string,
+};
+
+CanvasContainer.defaultProps = {
+  className: '',
+};
 
 export default CanvasContainer;

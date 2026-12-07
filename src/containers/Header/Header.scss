@@ -1,40 +1,188 @@
 .container {
   top: 0;
+  left: 0;
   width: 100%;
-  z-index: 3;
-  padding: 16px 0;
+  z-index: 50;
   position: fixed;
-  background: $white;
-  @extend %shadow;
+  padding: 22px 0;
+  isolation: isolate;
+  transition: padding 0.4s ease;
+
+  // The blurred backdrop lives on a pseudo-element: backdrop-filter on the
+  // header itself would trap the fixed mobile menu inside the header box.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0;
+    background: rgba(10, 18, 51, 0.92);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition: opacity 0.4s ease;
+  }
+
+  &_scrolled {
+    padding: 12px 0;
+
+    &::before {
+      opacity: 1;
+    }
+  }
 }
 
 .wrapper {
-  @extend %flex-between;
-  
-  .logo_link{
-    cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.logo_link {
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.logo {
+  width: 66px;
+  height: 40px;
+  path {
+    fill: $white;
   }
 }
 
 .nav {
-  @extend %flex-align;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: auto;
+  margin-left: 48px;
 
   &__item {
-    color: $blue-100;
+    color: rgba(255, 255, 255, 0.82);
     cursor: pointer;
-    padding: 13px;
-    @extend %regular-16;
+    padding: 8px 12px;
+    font-size: 15px;
+    white-space: nowrap;
+    transition: color 0.25s ease;
+    position: relative;
 
-    @include breakpoint(tablet) {
-      display: none;
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: $accent;
+      transform: translateY(-50%) scale(0);
+      transition: transform 0.25s ease;
     }
-    &:last-child {
-      padding: 13px 0 13px 13px;
+
+    &:hover {
+      color: $white;
+      &::before {
+        transform: translateY(-50%) scale(1);
+      }
     }
+  }
+
+  @media (max-width: 1280px) {
+    position: fixed;
+    inset: 0;
+    top: 68px;
+    height: calc(100vh - 68px);
+    z-index: 1;
+    margin: 0;
+    padding: 32px 24px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    background: $navy-900;
+    transform: translateY(-110%);
+    opacity: 0;
+    transition: transform 0.45s ease, opacity 0.3s ease;
+    pointer-events: none;
+
+    .nav__item {
+      font-size: 28px;
+      padding: 12px 0;
+      color: $white;
+      &::before {
+        display: none;
+      }
+    }
+  }
+
+  &_open {
+    @media (max-width: 1280px) {
+      transform: none;
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cta {
+  @extend %btn;
+  min-height: 44px;
+  padding: 10px 20px;
+  color: $navy-900;
+  background: $white;
+  font-size: 15px;
+  white-space: nowrap;
+
+  &:hover {
+    background: $accent;
+  }
+
+  @include breakpoint(tablet-m) {
+    display: none;
   }
 }
 
 .burger {
   display: none;
-  margin-right: -24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  position: relative;
+
+  span {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    height: 1.5px;
+    background: $white;
+    transition: transform 0.3s ease, top 0.3s ease;
+    &:first-child {
+      top: 17px;
+    }
+    &:last-child {
+      top: 25px;
+    }
+  }
+
+  &_open span {
+    &:first-child {
+      top: 21px;
+      transform: rotate(45deg);
+    }
+    &:last-child {
+      top: 21px;
+      transform: rotate(-45deg);
+    }
+  }
+
+  @media (max-width: 1280px) {
+    display: block;
+  }
 }

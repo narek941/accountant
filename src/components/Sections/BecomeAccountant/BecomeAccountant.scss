@@ -1,75 +1,103 @@
 .wrapper {
-  display: flex;
-  justify-content: center;
-  flex-direction: column;
-  align-items: center;
+  background: $white;
+  @extend %section;
+}
 
-  &__container {
-    padding: 24px;
-    border-radius: 8px;
-    @extend %shadow;
-    @extend %blur;
-    @extend %flex-center-row;
+.banner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  padding: 64px;
+  border-radius: 20px;
+  background:
+    radial-gradient(
+      90% 120% at 100% 0%,
+      rgba(59, 85, 196, 0.45),
+      transparent 60%
+    ),
+    $navy-900;
+  color: $white;
+  overflow: hidden;
 
-    @include breakpoint(tablet-m) {
-      padding: 8px;
+  @include breakpoint(tablet-l) {
+    grid-template-columns: 1fr;
+    padding: 40px 24px;
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  &__panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+
+    > h2 {
+      display: none;
     }
   }
 }
-.title {
-  color: $blue-100;
-  margin: 16px 0px 26px;
-  @extend %semiBold-32;
 
-  @include breakpoint(tablet-m) {
-    margin: 0 0 16px;
-    font-size: 24px;
-    font-weight: 600;
-    line-height: 32px;
-  }
-}
-.subtitle {
-  color: $black;
-  margin-bottom: 40px;
-  max-width: 593px;
-  text-align: center;
-  @extend %regular-16;
-  @include breakpoint(tablet-m) {
-    font-size: 14px;
-    font-weight: normal;
-    line-height: 19px;
-    margin-bottom: 16px;
-  }
-}
-.login {
+.title {
   color: $white;
-  min-width: 288px;
-  padding: 14px 0 13px;
-  margin-bottom: 14px;
-  background: $blue-100;
-  border-radius: 8px;
-  @extend %regular-16;
+  @extend %display-2;
 }
+
+.subtitle {
+  color: $on-dark;
+  @extend %body;
+  max-width: 520px;
+}
+
+.login {
+  @extend %btn-accent;
+  min-width: 220px;
+}
+
+.mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1.4;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+
+  @include breakpoint(tablet-l) {
+    display: none;
+  }
+
+  svg {
+    width: 60%;
+    height: auto;
+    path {
+      fill: none;
+      stroke: rgba(209, 255, 104, 0.7);
+      stroke-width: 0.35;
+    }
+  }
+}
+
 .form {
   width: 100%;
-  max-width: 574px;
-  @extend %shadow;
-  @extend %form;
-  @extend %blur;
+  padding: 32px;
+  border-radius: 16px;
+  background: $white;
+  color: $ink;
+
+  @include breakpoint(tablet-m) {
+    padding: 20px;
+  }
 
   &_submit {
+    @extend %btn-dark;
     width: 100%;
-    color: $white;
-    padding: 13.5px 0;
-    border-radius: 8px;
-    transition: background-color 0.3s ease-in, color 0.3s ease-in-out;
-    background-color: $blue-100;
-    @extend %regular-16;
-
-    &:disabled {
-      color: $grey-200;
-      @extend %blur;
-      @extend %shadow;
-    }
+    margin-top: 8px;
   }
 }

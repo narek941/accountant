@@ -17,8 +17,10 @@ const Slide = ({ Icon, title, textSteps }) => {
 
   return (
     <div className={styles.slider__item}>
-      <Icon />
-      <p className={styles.slider__item_title}>{t(title)}</p>
+      <span className={styles.slider__item_icon}>
+        <Icon />
+      </span>
+      <h3 className={styles.slider__item_title}>{t(title)}</h3>
       <div className={styles.slider__item_wrapper}>{renderTextSteps}</div>
     </div>
   );

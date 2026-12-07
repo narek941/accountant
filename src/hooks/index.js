@@ -7,3 +7,4 @@ export { default as useLockBodyScroll } from './useLockBodyScroll';
 export { default as useLockIosToolbar } from './useLockIosToolbar';
 export { default as useIsomorphicLayoutEffect } from './useIsomorphicLayoutEffect';
 export { default as useOnScreen } from './useOnScreen';
+export { default as useInView } from './useInView';

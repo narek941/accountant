@@ -1,5 +1,6 @@
 import {
   MainSection,
+  IntroSection,
   NewsSection,
   AboutUsSection,
   CoursesSection,
@@ -11,6 +12,7 @@ import {
 } from 'components/index';
 import {
   MAIN_SECTION_ID,
+  INTRO_SECTION_ID,
   NEWS_SECTION_ID,
   COURSES_SECTION_ID,
   ABOUT_US_SECTION_ID,
@@ -22,52 +24,16 @@ import {
 } from 'constants/index';
 
 const sectionsList = [
-  {
-    index: 1,
-    id: MAIN_SECTION_ID,
-    Component: MainSection,
-  },
-  {
-    index: 2,
-    id: BECOME_PARTNER_SECTION_ID,
-    Component: BecomePartnerSection,
-  },
-
-  {
-    index: 3,
-    id: SERVICES_SECTION_ID,
-    Component: ServicesSection,
-  },
-  {
-    index: 4,
-    id: PARTNERS_SECTION_ID,
-    Component: PartnersSection,
-  },
-  {
-    index: 5,
-    id: COURSES_SECTION_ID,
-    Component: CoursesSection,
-  },
-  {
-    index: 6,
-    id: BECOME_ACCOUNTANT_SECTION_ID,
-    Component: BecomeAccountantSection,
-  },
-  {
-    index: 7,
-    id: NEWS_SECTION_ID,
-    Component: NewsSection,
-  },
-  {
-    index: 8,
-    id: VACANCIES_SECTION_ID,
-    Component: VacanciesSection,
-  },
-  {
-    index: 9,
-    id: ABOUT_US_SECTION_ID,
-    Component: AboutUsSection,
-  },
-];
+  { id: MAIN_SECTION_ID, Component: MainSection },
+  { id: INTRO_SECTION_ID, Component: IntroSection },
+  { id: BECOME_PARTNER_SECTION_ID, Component: BecomePartnerSection },
+  { id: SERVICES_SECTION_ID, Component: ServicesSection },
+  { id: PARTNERS_SECTION_ID, Component: PartnersSection },
+  { id: COURSES_SECTION_ID, Component: CoursesSection },
+  { id: BECOME_ACCOUNTANT_SECTION_ID, Component: BecomeAccountantSection },
+  { id: NEWS_SECTION_ID, Component: NewsSection },
+  { id: VACANCIES_SECTION_ID, Component: VacanciesSection },
+  { id: ABOUT_US_SECTION_ID, Component: AboutUsSection },
+].map((section, index) => ({ ...section, index: index + 1 }));
 
 export default sectionsList;

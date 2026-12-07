@@ -1,3 +1,4 @@
+// Legacy palette (kept so older components keep compiling)
 $red: #eb5758;
 $white: #fff;
 $black: #000;
@@ -5,3 +6,21 @@ $grey-100: #f6f8ff;
 $grey-200: #797979;
 $blue-100: #243b98;
 $blue-300: #a2acd6;
+
+// Redesign palette: brand navy + bright accent, modelled on an editorial
+// agency layout (deep panels, light-grey sections, one vivid accent).
+$ink: #141414; // headings
+$text: #656565; // body copy
+$muted: #b5b5b5;
+$line: #e4e4e4;
+$surface: #f6f6f6; // light section background
+$navy-900: #0a1233; // darkest panels
+$navy-800: #111c4a; // cards on dark panels
+$navy-700: #1b2a66;
+$brand: #243b98; // logo blue
+$on-dark: #aab3d6; // body copy on dark panels
+$accent: #d1ff68; // buttons / highlights
+$accent-ink: #0a1233; // text on accent
+
+$font-sans: 'Be Vietnam Pro', 'Noto Sans Armenian', 'Manrope', sans-serif;
+$font-serif: 'Playfair Display', 'Noto Serif Armenian', serif;

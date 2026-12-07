@@ -6,9 +6,11 @@
     @extend %flex-align;
 
     &_text {
-      color: $blue-100;
-      text-align: center;
-      @extend %semiBold-16;
+      color: $ink;
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.4;
+      font-weight: 500;
 
       span {
         color: $red;
@@ -18,18 +20,29 @@
 
   &__field {
     width: 100%;
-    color: $blue-100;
-    border: none;
-    border: 1px solid rgba(143, 155, 201, 0.4);
-    padding: 14px 24px 13px 24px;
+    color: $ink;
+    border: 1px solid $line;
+    padding: 14px 18px;
     border-radius: 8px;
-    @extend %blur;
-    @extend %regular-16;
+    background: $white;
+    font-family: $font-sans;
+    font-size: 16px;
+    line-height: 1.4;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+
+    &::placeholder {
+      color: $muted;
+    }
+
+    &:focus {
+      border-color: $brand;
+      box-shadow: 0 0 0 3px rgba(36, 59, 152, 0.12);
+    }
   }
 
   &__error {
     color: $red;
-    margin-top: 4px;
-    @extend %semiBold-14;
+    margin-top: 6px;
+    font-size: 13px;
   }
 }
