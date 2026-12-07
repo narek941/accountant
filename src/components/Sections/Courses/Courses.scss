@@ -217,11 +217,31 @@
         grid-column: auto;
       }
 
-      &_note {
-        padding: 14px 0 4px;
+      &_highlights {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 18px 0 8px;
         font-size: 14px;
-        line-height: 1.5;
+        line-height: 1.45;
         color: $on-dark;
+        list-style: none;
+
+        li {
+          position: relative;
+          padding-left: 22px;
+
+          &::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.45em;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: $accent;
+          }
+        }
       }
 
       &_item {

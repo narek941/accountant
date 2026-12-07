@@ -1,11 +1,12 @@
-import dateNow from "./datenow";
+import dateNow from './datenow';
 
 const generateEmailContent = (data) => {
-    const title = data.header;
-    delete data.header;
+  const title = data.header;
+  delete data.header;
 
-    let htmlContent = Object.keys(data).map(field => {
-        return `
+  let htmlContent = Object.keys(data)
+    .map((field) => {
+      return `
         <label><strong style="text-transform: capitalize;">${field}:</strong></label>
         <input type="text" 
             style="display: block;
@@ -21,9 +22,10 @@ const generateEmailContent = (data) => {
                    background: lavenderblush;" 
             readonly 
             value="${data[field]}">`;
-    }).join('');
+    })
+    .join('');
 
-    const html = `
+  const html = `
     <!DOCTYPE html>
 <html>
 <head>
@@ -50,6 +52,6 @@ const generateEmailContent = (data) => {
 </html>
     `;
 
-    return html;
-}
+  return html;
+};
 export default generateEmailContent;

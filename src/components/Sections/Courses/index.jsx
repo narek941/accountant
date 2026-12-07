@@ -118,10 +118,12 @@ const CoursesSection = () => {
                   </span>
                   <span>{t(selectedCourse?.price)}</span>
                 </div>
-                {selectedCourse?.note && (
-                  <p className={styles.course__priceList_note}>
-                    {t(selectedCourse.note)}
-                  </p>
+                {selectedCourse?.highlights && (
+                  <ul className={styles.course__priceList_highlights}>
+                    {selectedCourse.highlights.map((key) => (
+                      <li key={key}>{t(key)}</li>
+                    ))}
+                  </ul>
                 )}
                 <Button
                   onClick={setIsOpen}

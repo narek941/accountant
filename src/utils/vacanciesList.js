@@ -1,227 +1,47 @@
 import shortid from 'shortid';
 
-import {
-  Vacancies_icon1,
-  Vacancies_icon2,
-  Vacancies_icon3,
-  Vacancies_icon4,
-} from '../icons';
+import { Vacancies_icon1, Vacancies_icon3, Vacancies_icon4 } from '../icons';
 
+// Open positions, from the firm's latest hiring posts on Instagram and
+// Facebook (senior accountant: Feb 2025; administrator and marketer: Aug 2025).
 const vacanciesList = [
   {
     id: shortid.generate(),
-    Icon: Vacancies_icon1,
-    title: 'clerk',
-    textSteps: [
-      {
-        id: shortid.generate(),
-        text: 'vacancies_clerk_step_one',
-      },
-      {
-        id: shortid.generate(),
-        text: 'vacancies_clerk_step_two',
-      },
-      {
-        id: shortid.generate(),
-        text: 'vacancies_clerk_step_three',
-      },
-      {
-        id: shortid.generate(),
-        text: 'vacancies_clerk_step_four',
-      },
-      {
-        id: shortid.generate(),
-        text: 'vacancies_clerk_step_five',
-      },
-    ],
-  },
-  {
-    id: shortid.generate(),
-    Icon: Vacancies_icon2,
-    title: 'accountant',
-    textSteps: [
-      {
-        id: shortid.generate(),
-        text: 'vacancies_accountant_step_one',
-      },
-      {
-        id: shortid.generate(),
-        text: 'vacancies_accountant_step_two',
-      },
-      {
-        id: shortid.generate(),
-        text: 'vacancies_accountant_step_three',
-      },
-      {
-        id: shortid.generate(),
-        text: 'vacancies_accountant_step_four',
-      },
-      {
-        id: shortid.generate(),
-        text: 'vacancies_accountant_step_five',
-      },
-      {
-        id: shortid.generate(),
-        text: 'vacancies_accountant_step_six',
-      },
-    ],
-  },
-  {
-    id: shortid.generate(),
     Icon: Vacancies_icon3,
-    title: 'general_accountant',
+    title: 'senior_accountant',
     textSteps: [
+      { id: shortid.generate(), text: 'vacancies_senior_accountant_step_one' },
+      { id: shortid.generate(), text: 'vacancies_senior_accountant_step_two' },
       {
         id: shortid.generate(),
-        text: 'vacancies_general_accountant_step_one',
+        text: 'vacancies_senior_accountant_step_three',
       },
-      {
-        id: shortid.generate(),
-        text: 'vacancies_general_accountant_step_two',
-      },
-      {
-        id: shortid.generate(),
-        text: 'vacancies_general_accountant_step_three',
-      },
-      {
-        id: shortid.generate(),
-        text: 'vacancies_general_accountant_step_four',
-      },
-      {
-        id: shortid.generate(),
-        text: 'vacancies_general_accountant_step_five',
-      },
-      {
-        id: shortid.generate(),
-        text: 'vacancies_general_accountant_step_six',
-      },
-    ],
-  },
-  {
-    id: shortid.generate(),
-    Icon: Vacancies_icon4,
-    title: 'accounting_trainer',
-    textSteps: [
-      {
-        id: shortid.generate(),
-        text: 'vacancies_accounting_trainer_step_one',
-      },
-      {
-        id: shortid.generate(),
-        text: 'vacancies_accounting_trainer_step_two',
-      },
-      {
-        id: shortid.generate(),
-        text: 'vacancies_accounting_trainer_step_three',
-      },
+      { id: shortid.generate(), text: 'vacancies_senior_accountant_step_four' },
+      { id: shortid.generate(), text: 'vacancies_senior_accountant_step_five' },
     ],
   },
   {
     id: shortid.generate(),
     Icon: Vacancies_icon1,
-    title: 'clerk',
+    title: 'administrator',
     textSteps: [
-      {
-        id: shortid.generate(),
-        text: 'vacancies_clerk_step_one',
-      },
-      {
-        id: shortid.generate(),
-        text: 'vacancies_clerk_step_two',
-      },
-      {
-        id: shortid.generate(),
-        text: 'vacancies_clerk_step_three',
-      },
-      {
-        id: shortid.generate(),
-        text: 'vacancies_clerk_step_four',
-      },
-      {
-        id: shortid.generate(),
-        text: 'vacancies_clerk_step_five',
-      },
-    ],
-  },
-  {
-    id: shortid.generate(),
-    Icon: Vacancies_icon2,
-    title: 'accountant',
-    textSteps: [
-      {
-        id: shortid.generate(),
-        text: 'vacancies_accountant_step_one',
-      },
-      {
-        id: shortid.generate(),
-        text: 'vacancies_accountant_step_two',
-      },
-      {
-        id: shortid.generate(),
-        text: 'vacancies_accountant_step_three',
-      },
-      {
-        id: shortid.generate(),
-        text: 'vacancies_accountant_step_four',
-      },
-      {
-        id: shortid.generate(),
-        text: 'vacancies_accountant_step_five',
-      },
-      {
-        id: shortid.generate(),
-        text: 'vacancies_accountant_step_six',
-      },
-    ],
-  },
-  {
-    id: shortid.generate(),
-    Icon: Vacancies_icon3,
-    title: 'general_accountant',
-    textSteps: [
-      {
-        id: shortid.generate(),
-        text: 'vacancies_general_accountant_step_one',
-      },
-      {
-        id: shortid.generate(),
-        text: 'vacancies_general_accountant_step_two',
-      },
-      {
-        id: shortid.generate(),
-        text: 'vacancies_general_accountant_step_three',
-      },
-      {
-        id: shortid.generate(),
-        text: 'vacancies_general_accountant_step_four',
-      },
-      {
-        id: shortid.generate(),
-        text: 'vacancies_general_accountant_step_five',
-      },
-      {
-        id: shortid.generate(),
-        text: 'vacancies_general_accountant_step_six',
-      },
+      { id: shortid.generate(), text: 'vacancies_administrator_step_one' },
+      { id: shortid.generate(), text: 'vacancies_administrator_step_two' },
+      { id: shortid.generate(), text: 'vacancies_administrator_step_three' },
+      { id: shortid.generate(), text: 'vacancies_administrator_step_four' },
+      { id: shortid.generate(), text: 'vacancies_administrator_step_five' },
     ],
   },
   {
     id: shortid.generate(),
     Icon: Vacancies_icon4,
-    title: 'accounting_trainer',
+    title: 'marketer',
     textSteps: [
-      {
-        id: shortid.generate(),
-        text: 'vacancies_accounting_trainer_step_one',
-      },
-      {
-        id: shortid.generate(),
-        text: 'vacancies_accounting_trainer_step_two',
-      },
-      {
-        id: shortid.generate(),
-        text: 'vacancies_accounting_trainer_step_three',
-      },
+      { id: shortid.generate(), text: 'vacancies_marketer_step_one' },
+      { id: shortid.generate(), text: 'vacancies_marketer_step_two' },
+      { id: shortid.generate(), text: 'vacancies_marketer_step_three' },
+      { id: shortid.generate(), text: 'vacancies_marketer_step_four' },
+      { id: shortid.generate(), text: 'vacancies_marketer_step_five' },
     ],
   },
 ];

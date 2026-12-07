@@ -12,7 +12,7 @@
 // - gallery: photos of the office, classes and team (JPG or WebP, about
 //   1200 px on the long side). They scroll in a strip under the hero.
 
-// The current photos come from the firm's Instagram posts (Dec 2026).
+// The current photos come from the firm's Instagram posts and reel covers.
 const siteMedia = {
   heroVideo: '',
   heroPoster: '',
@@ -20,10 +20,20 @@ const siteMedia = {
   gallery: [
     {
       src: '/media/office.jpg',
-      alt: 'ACC Accountant team meeting in the office',
+      alt: 'Team meeting at the ACC Accountant office',
     },
-    { src: '/media/class.jpg', alt: 'ACC Accountant team working together' },
-    { src: '/media/team.jpg', alt: 'The ACC Accountant team' },
+    {
+      src: '/media/team-laptop.jpg',
+      alt: 'The ACC Accountant team around a laptop',
+    },
+    { src: '/media/calculator.jpg', alt: 'Working with a calculator' },
+    {
+      src: '/media/meeting.jpg',
+      alt: 'Colleagues working together at the office',
+    },
+    { src: '/media/team-style.jpg', alt: 'The ACC Accountant team' },
+    { src: '/media/coffee.jpg', alt: 'Coffee and an ACC Accountant notebook' },
+    { src: '/media/class.jpg', alt: 'The team at work' },
   ],
 };
 

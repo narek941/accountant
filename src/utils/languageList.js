@@ -34,7 +34,6 @@ const languageList = [
     code: 'ru',
     nativeCode: 'Ру',
   },
- 
 ];
 
 export default languageList;

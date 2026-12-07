@@ -82,7 +82,10 @@ const VacanciesSection = () => {
           )}
         </div>
         {!isOpen ? (
-          <Slider {...settings}>{renderVacanciesList}</Slider>
+          <>
+            <Slider {...settings}>{renderVacanciesList}</Slider>
+            <p className={styles.note}>{t('vacancies_note')}</p>
+          </>
         ) : (
           <VacanciesForm handleBack={handleBack} isOpen={isOpen} />
         )}

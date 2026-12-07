@@ -52,7 +52,9 @@
     display: flex !important;
     flex-direction: column;
     gap: 18px;
-    transition: background-color 0.4s ease, color 0.4s ease;
+    transition:
+      background-color 0.4s ease,
+      color 0.4s ease;
 
     &:hover {
       background: $navy-900;
@@ -168,4 +170,11 @@
     width: 100%;
     margin-top: 8px;
   }
+}
+
+.note {
+  margin-top: 32px;
+  font-size: 15px;
+  color: $text;
+  text-align: center;
 }

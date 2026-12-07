@@ -27,12 +27,7 @@ export const becomeEmployeeFields = {
     name: 'profession',
     label: 'profession',
     required: true,
-    options: [
-      'accountant',
-      'clerk',
-      'general_accountant',
-      'accounting_trainer',
-    ],
+    options: ['senior_accountant', 'accountant', 'administrator', 'marketer'],
   },
   experience: {
     name: 'experience',
